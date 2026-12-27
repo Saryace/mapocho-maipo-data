@@ -1,0 +1,55 @@
+{
+ "datos_gob_cl": {
+  "ok": true,
+  "intento": "2026-12-27T20:28-03:00",
+  "ultima_ok": "2026-12-27T20:28-03:00",
+  "resumen": "13 conjuntos, 62 archivos"
+ },
+ "dga_en_linea": {
+  "ok": false,
+  "intento": "2026-12-27T20:29-03:00",
+  "error": "ErrorFuente: DGASAT no responde (The read operation timed out)"
+ },
+ "dga_laboratorio": {
+  "ok": true,
+  "intento": "2026-12-27T20:35-03:00",
+  "ultima_ok": "2026-12-27T20:35-03:00",
+  "resumen": "33 informes, 3028 resultados, última muestra 2026-12-17"
+ },
+ "cuencas": {
+  "ok": true,
+  "intento": "2026-12-27T20:35-03:00",
+  "ultima_ok": "2026-12-27T20:35-03:00",
+  "resumen": "5 subcuencas"
+ },
+ "red_hidrica": {
+  "ok": true,
+  "intento": "2026-12-27T20:35-03:00",
+  "ultima_ok": "2026-12-27T20:35-03:00",
+  "resumen": "588 tramos de cauce"
+ },
+ "estaciones_dga": {
+  "ok": true,
+  "intento": "2026-12-27T20:35-03:00",
+  "ultima_ok": "2026-12-27T20:35-03:00",
+  "resumen": "519 estaciones (385 vigentes)"
+ },
+ "canales_riego": {
+  "ok": true,
+  "intento": "2026-12-27T20:35-03:00",
+  "ultima_ok": "2026-12-27T20:35-03:00",
+  "resumen": "1037 canales"
+ },
+ "agua_potable_rural": {
+  "ok": true,
+  "intento": "2026-12-27T20:36-03:00",
+  "ultima_ok": "2026-12-27T20:36-03:00",
+  "resumen": "123 sistemas"
+ },
+ "indice_calidad": {
+  "ok": true,
+  "intento": "2026-12-27T20:36-03:00",
+  "ultima_ok": "2026-12-27T20:36-03:00",
+  "resumen": "100 puntos (2014–2017)"
+ }
+}
