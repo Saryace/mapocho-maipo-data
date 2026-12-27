@@ -17,7 +17,7 @@ def _consultar(capa: str, campos: dict) -> dict:
 
 
 def leer_capa(capa: str, donde: str = "1=1", campos: str = "*", caja: tuple | None = None,
-              tolerancia: float | None = None) -> list[dict]:
+              tolerancia: float | None = None, lote: int = LOTE) -> list[dict]:
     """Descarga una capa completa como elementos GeoJSON en WGS84.
 
     Pide primero los identificadores y luego los registros por lotes: el servidor del MOP
@@ -31,8 +31,8 @@ def leer_capa(capa: str, donde: str = "1=1", campos: str = "*", caja: tuple | No
     if not ids:
         raise ErrorFuente(f"{capa}: la consulta {donde!r} no devolvió elementos")
     elementos = []
-    for i in range(0, len(ids), LOTE):
-        pedido = {"objectIds": ",".join(map(str, ids[i:i + LOTE])), "outFields": campos,
+    for i in range(0, len(ids), lote):
+        pedido = {"objectIds": ",".join(map(str, ids[i:i + lote])), "outFields": campos,
                   "returnGeometry": "true", "outSR": "4326", "geometryPrecision": "5"}
         if tolerancia:
             pedido["maxAllowableOffset"] = str(tolerancia)

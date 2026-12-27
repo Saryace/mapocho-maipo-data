@@ -1,9 +1,9 @@
 {
  "datos_gob_cl": {
   "ok": true,
-  "intento": "2026-12-27T20:28-03:00",
-  "ultima_ok": "2026-12-27T20:28-03:00",
-  "resumen": "13 conjuntos, 62 archivos"
+  "intento": "2026-12-27T20:40-03:00",
+  "ultima_ok": "2026-12-27T20:40-03:00",
+  "resumen": "SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 3 (conjuntos)"
  },
  "dga_en_linea": {
   "ok": false,
@@ -51,5 +51,11 @@
   "intento": "2026-12-27T20:36-03:00",
   "ultima_ok": "2026-12-27T20:36-03:00",
   "resumen": "100 puntos (2014–2017)"
+ },
+ "erosion": {
+  "ok": true,
+  "intento": "2026-12-27T20:50-03:00",
+  "ultima_ok": "2026-12-27T20:50-03:00",
+  "resumen": "3 mapas"
  }
 }

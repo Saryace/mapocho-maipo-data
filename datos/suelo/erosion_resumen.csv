@@ -1,0 +1,18 @@
+mapa,codigo,clase,superficie_ha,ha_mapocho,ha_maipo
+erosion_actual,1,SIN EROSION,333573.1,116714.1,216859.1
+erosion_actual,2,EROSION LIGERA,104503.0,21052.8,83450.2
+erosion_actual,3,EROSION MODERADA,174787.6,55293.2,119494.4
+erosion_actual,4,EROSION SEVERA,213538.3,86500.6,127037.8
+erosion_actual,5,EROSION MUY SEVERA,190579.8,57657.6,132922.2
+erosion_actual,6,EROSION NO APARENTE,59990.7,6737.6,53253.2
+erosion_actual,7,OTROS USOS,448081.3,103824.8,344256.5
+riesgo_erosion_actual,1,BAJA O NULA,288964.0,100010.5,188953.6
+riesgo_erosion_actual,2,MODERADA,364545.4,95700.5,268844.9
+riesgo_erosion_actual,3,SEVERA,260388.3,97915.2,162473.1
+riesgo_erosion_actual,4,MUY SEVERA,130706.8,31805.4,98901.4
+riesgo_erosion_actual,5,OTROS USOS,480448.7,122348.8,358099.9
+riesgo_erosion_potencial,1,BAJA O NULA,253453.1,96931.7,156521.5
+riesgo_erosion_potencial,2,MODERADA,92856.5,29415.0,63441.5
+riesgo_erosion_potencial,3,SEVERA,237216.1,81866.2,155349.8
+riesgo_erosion_potencial,4,MUY SEVERA,460942.8,117179.3,343763.5
+riesgo_erosion_potencial,5,OTROS USOS,480584.5,122388.1,358196.4

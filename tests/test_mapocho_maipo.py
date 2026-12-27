@@ -1,11 +1,14 @@
 import json
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 from unittest import mock
 
+from shapely.geometry import box
+
 from mapocho_maipo import __main__ as principal
-from mapocho_maipo import arcgis, comun
+from mapocho_maipo import arcgis, comun, importar_suelos, recorte
 from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea
 
 
@@ -57,6 +60,33 @@ class ArcGIS(unittest.TestCase):
             self.assertRaises(comun.ErrorFuente, arcgis.leer_capa, "http://x")
 
 
+class Suelos(unittest.TestCase):
+    ZONAS = {"Mapocho": box(300000, 6300000, 301000, 6301000), "Maipo": box(301000, 6300000, 302000, 6301000)}
+
+    def test_recorte_y_superficie(self):
+        with mock.patch.object(recorte, "cauces", lambda: self.ZONAS):
+            e, = recorte.recortar([{"n": 1}, {"n": 2}], [box(300500, 6300000, 303000, 6301000), box(0, 0, 9, 9)], 10)
+        self.assertEqual(e["properties"], {"n": 1, "superficie_ha": 150.0, "ha_maipo": 100.0, "ha_mapocho": 50.0})
+        lon, lat = e["geometry"]["coordinates"][0][0]
+        self.assertTrue(-71.2 < lon < -71 and -33.5 < lat < -33.3, (lon, lat))
+
+    def test_kmz(self):
+        def kmz(ruta, x):
+            filas = "".join(f"<tr><td>{k}</td><td>{k}</td></tr>" for k in ("FID", *importar_suelos.CAMPOS))
+            anillo = f"{x},6300000,0 {x + 9},6300000,0 {x + 9},6300009,0 {x},6300000,0"
+            with zipfile.ZipFile(ruta, "w") as z:
+                z.writestr("doc.kml", f"""<kml xmlns="http://www.opengis.net/kml/2.2"><Placemark>
+                    <description><![CDATA[<td>t</td>{filas}]]></description><MultiGeometry><Polygon><outerBoundaryIs>
+                    <LinearRing><coordinates>{anillo}</coordinates></LinearRing></outerBoundaryIs></Polygon>
+                    </MultiGeometry></Placemark></kml>""")
+        with tempfile.TemporaryDirectory() as d:
+            kmz(Path(d) / "a.kmz", 300000)
+            propiedades, geometrias = importar_suelos.leer(Path(d) / "a.kmz")
+            self.assertEqual((propiedades[0]["serie"], geometrias[0].area), ("nombseri", 40.5))
+            kmz(Path(d) / "b.kmz", 5)
+            self.assertRaises(comun.ErrorFuente, importar_suelos.leer, Path(d) / "b.kmz")
+
+
 class EnLinea(unittest.TestCase):
     TABLA = """Pagina 1 de 1<table><tr><th>Nro.</th><th>Fecha</th><th>PH (ph)</th><th>Caudal (m3/seg)</th></tr>
       <tr><td>1</td><td>26/12/2026 10:44</td><td>7.1</td><td>&nbsp;</td></tr>
@@ -94,7 +124,10 @@ class Catalogo(unittest.TestCase):
         filas = datos_gob.convertir([paquete("Superintendencia de Servicios Sanitarios", "Aguas servidas"),
                                      paquete("Ministerio de Salud", "Camas de hospital"),
                                      paquete("Municipalidad de Arica", "Agua")])
-        self.assertEqual([(f["organismo"], f["formato"], f["modificado"]) for f in filas], [("SISS", "XLSX", "2024-01-02")])
+        self.assertEqual({o: [(f["formato"], f["modificado"]) for f in l] for o, l in filas.items() if l},
+                         {"SISS": [("XLSX", "2024-01-02")]})
+        self.assertEqual(filas["MINSAL"], [])  # organismo sin conjuntos: CSV solo con encabezado
+        self.assertEqual(datos_gob.ruta("DGA/MOP").name, "dga_mop.csv")
 
 
 class Orquestador(unittest.TestCase):
@@ -112,6 +145,20 @@ class Orquestador(unittest.TestCase):
             self.assertFalse(final["mala"]["ok"])
             self.assertEqual((final["mala"]["ultima_ok"], final["mala"]["resumen"]), ("2026-01-01", "antes"))
             self.assertTrue(final["buena"]["ok"])
+
+    def test_estatica_reciente_no_se_descarga(self):
+        hoy = comun.ahora().isoformat()
+        with tempfile.TemporaryDirectory() as d:
+            estado = Path(d) / "estado.json"
+            estado.write_text(json.dumps({"fija": {"ok": True, "ultima_ok": hoy},
+                                          "vieja": {"ok": True, "ultima_ok": "2020-01-01T00:00-03:00"}}))
+            f = {"fija": mock.Mock(return_value=""), "vieja": mock.Mock(return_value="")}
+            with mock.patch.object(principal, "ESTADO", estado), mock.patch.object(principal.readme, "generar"), \
+                    mock.patch.object(principal, "FUENTES", f), mock.patch.object(principal, "ESTATICAS", set(f)):
+                principal.main([])
+                self.assertEqual((f["fija"].call_count, f["vieja"].call_count), (0, 1))
+                principal.main(["fija"])
+                self.assertEqual(f["fija"].call_count, 1)
 
 
 if __name__ == "__main__":

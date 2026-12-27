@@ -12,9 +12,30 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
 | `canales_riego` | CNR (MINAGRI) | ArcGIS `DOH/Canales_CNR`, capa 0 | Capa de la CNR republicada por el MOP; geometría simplificada |
 | `agua_potable_rural` | DOH/SSR (MOP) | ArcGIS `DOH/APR`, capa 0 | Ubicación y tamaño de los sistemas; no trae calidad del agua |
 | `indice_calidad` | DGA | Mapoteca Digital, Índice de Calidad de Aguas | Aguas subterráneas en APR, 2014–2017. Es histórica |
+| `erosion` | CIREN (MINAGRI) | ArcGIS [`IDEMINAGRI/EROSION`](https://esri.ciren.cl/server/rest/services/IDEMINAGRI/EROSION/MapServer) | Tres mapas: erosión actual, riesgo actual y riesgo potencial, para Valparaíso, la RM y O'Higgins |
 | `dga_laboratorio` | DGA | [Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/), catálogo JSON | Informes de ensayo de 2026, incluida la red de la norma secundaria del Maipo |
 | `dga_en_linea` | DGA | [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) | Datos preliminares. Se lee el formulario público, porque no hay API |
-| `datos_gob_cl` | Varios | [API de datos.gob.cl](https://datos.gob.cl) | Solo el catálogo: qué hay, dónde y cuándo se modificó |
+| `datos_gob_cl` | Varios | [API de datos.gob.cl](https://datos.gob.cl) | Solo el catálogo: qué hay, dónde y cuándo se modificó. Un CSV por organismo en `datos/catalogo/` |
+
+Las fuentes `cuencas`, `red_hidrica`, `canales_riego`, `indice_calidad` y `erosion` son estáticas: se renuevan cada 30 días.
+Para forzar una descarga, nómbrela: `python -m mapocho_maipo erosion`.
+
+## Suelos agrológicos (importación manual)
+
+`datos/suelo/suelos.geojson` y `suelos.csv` provienen del archivo `Suelos_RM_V.kmz` (2017), aportado por quien mantiene el
+repositorio, con 11.579 polígonos de la Región Metropolitana y Valparaíso. Se importó una vez con
+`python -m mapocho_maipo.importar_suelos Suelos_RM_V.kmz`; la huella del original está en `suelos.meta.json`.
+
+- **Origen.** El archivo no indica autor ni licencia. Sus campos (`mslink`, `simbseri`, `textcaus`) coinciden con los del
+  estudio agrológico de CIREN. Confirme las condiciones de uso con CIREN antes de redistribuirlo.
+- **Coordenadas.** Están en metros y no en grados, como exige KML, y sin datum declarado. Se verificó que son UTM 19S en
+  WGS84: la coincidencia de clases de uso con la capa CIREN 2024 es máxima sin desplazamiento.
+- **Cobertura.** No incluye O'Higgins ni la alta cordillera, así que no cubre toda la cuenca.
+- **Versión.** CIREN publica capas más nuevas ([RM 2024 y Valparaíso 2025](https://esri.ciren.cl/server/rest/services/IDEMINAGRI/SUELOS_AGROLOGICOS/MapServer)),
+  pero solo con la clase de uso; este archivo agrega serie, profundidad, pendiente, erosión y limitante.
+
+En suelos y erosión los polígonos se recortan a la cuenca y se simplifican sus bordes. Las superficies se calculan antes de
+simplificar.
 
 ## Qué se encontró por organismo
 
@@ -23,8 +44,8 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
   se difunden en páginas y PDF. El catálogo se consulta a diario y mostrará lo que se publique.
 - **MINSAL:** tiene conjuntos en datos.gob.cl, pero ninguno sobre agua. Publica un
   [informe de calidad del agua potable](https://www.minsal.cl/informedecalidaddelaguapotable_/), que falta revisar.
-- **MINAGRI:** los canales de la CNR se obtienen a través del MOP. Falta revisar los servicios propios de
-  [IDE Minagri](https://ide.minagri.gob.cl) (suelos, bocatomas).
+- **MINAGRI:** los canales de la CNR se obtienen a través del MOP, y la erosión, del servidor de CIREN. Ese servidor tiene
+  además humedales, uso de la tierra, análisis de suelos, infraestructura de riego y catastro frutícola.
 
 ## Fuentes por agregar
 
@@ -34,7 +55,8 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
 | Base histórica de calidad de la DGA ([mapas2.mop.gob.cl](https://mapas2.mop.gob.cl/)) | Serie desde los años sesenta | Confirmar una dirección de descarga estable |
 | BNA, [reportes](https://snia.mop.gob.cl/BNAConsultas/reportes) | Series oficiales por estación | Exige reCAPTCHA: solo descarga manual |
 | Límites del [D.S. 53/2013](https://www.bcn.cl/leychile/navegar?idNorma=1063954) (norma secundaria del Maipo) | Comparar cada muestra con la norma | Transcribir la tabla desde el texto oficial |
-| MINSAL, SISS e IDE Minagri | Ver sección anterior | Revisar sus páginas y formatos |
+| CIREN: humedales, uso de la tierra y análisis de suelos | Contexto de la cuenca | Elegir capas y recortarlas |
+| MINSAL y SISS | Ver sección anterior | Revisar sus páginas y formatos |
 
 Se descartó la capa `DGA/ALERTAS` del MOP: entrega valor 0 en todas las estaciones de la cuenca.
 

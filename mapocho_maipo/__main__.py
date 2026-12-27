@@ -4,10 +4,11 @@ from __future__ import annotations
 import json
 import sys
 import traceback
+from datetime import datetime, timedelta
 
 from . import readme
 from .comun import DATOS, ahora, escribir_si_cambia
-from .fuentes import datos_gob, dga_laboratorio, dga_linea, geo
+from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, geo
 
 FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "cuencas": geo.cuencas,
@@ -16,11 +17,18 @@ FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "canales_riego": geo.canales,
     "agua_potable_rural": geo.agua_potable_rural,
     "indice_calidad": geo.indice_calidad,
+    "erosion": ciren_erosion.actualizar,
     "dga_laboratorio": dga_laboratorio.actualizar,
     "dga_en_linea": dga_linea.actualizar,
     "datos_gob_cl": datos_gob.actualizar,
 }
+ESTATICAS = {"cuencas", "red_hidrica", "canales_riego", "indice_calidad", "erosion"}  # se renuevan cada DIAS_ESTATICAS
+DIAS_ESTATICAS = 30
 ESTADO = DATOS / "estado.json"
+
+
+def _reciente(previo: dict) -> bool:
+    return bool(previo.get("ok")) and ahora() - datetime.fromisoformat(previo["ultima_ok"]) < timedelta(days=DIAS_ESTATICAS)
 
 
 def main(pedidas: list[str]) -> int:
@@ -28,7 +36,9 @@ def main(pedidas: list[str]) -> int:
         print(f"Fuentes desconocidas: {sorted(desconocidas)}. Opciones: {[*FUENTES, 'readme']}")
         return 2
     estado = json.loads(ESTADO.read_text(encoding="utf-8")) if ESTADO.exists() else {}
-    elegidas = [f for f in FUENTES if not pedidas or f in pedidas]
+    # al nombrar una fuente se fuerza su descarga, aunque sea estática y reciente
+    elegidas = [f for f in FUENTES if f in pedidas or
+                (not pedidas and not (f in ESTATICAS and _reciente(estado.get(f, {}))))]
     fallas = 0
     for nombre in elegidas:
         momento = ahora().isoformat(timespec="minutes")
@@ -44,7 +54,7 @@ def main(pedidas: list[str]) -> int:
             traceback.print_exc()
             print(f"::warning title=Fuente caída::{nombre}: {type(e).__name__}")
         escribir_si_cambia(ESTADO, json.dumps(estado, ensure_ascii=False, indent=1) + "\n")
-    readme.generar(estado)
+    readme.generar(estado, ESTATICAS)
     return 1 if elegidas and fallas == len(elegidas) else 0
 
 

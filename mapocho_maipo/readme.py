@@ -4,7 +4,7 @@ from __future__ import annotations
 from collections import Counter, defaultdict
 
 from .comun import DATOS, RAIZ, ahora, cauce_principal, escribir_si_cambia, leer_csv, leer_geojson
-from .fuentes import dga_laboratorio, dga_linea, datos_gob, geo
+from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, geo
 
 ROTULOS = {
     "cuencas": ("Cuenca y subcuencas", "DGA, Mapoteca Digital"),
@@ -13,6 +13,7 @@ ROTULOS = {
     "canales_riego": ("Canales de riego", "MINAGRI (CNR), vía MOP"),
     "agua_potable_rural": ("Agua potable rural", "MOP (DOH/SSR)"),
     "indice_calidad": ("Índice de Calidad de Aguas", "DGA, Mapoteca Digital"),
+    "erosion": ("Erosión de suelos", "CIREN (MINAGRI)"),
     "dga_laboratorio": ("Laboratorio Ambiental", "DGA"),
     "dga_en_linea": ("Sistema Hidrométrico en Línea", "DGA, datos preliminares"),
     "datos_gob_cl": ("Catálogo datos.gob.cl", "SISS, MINSAL, MINAGRI, DGA/MOP, MMA"),
@@ -30,14 +31,15 @@ def tabla(encabezado: list[str], filas: list[list]) -> str:
     return "\n".join([fila(encabezado), "|" + " --- |" * len(encabezado), *map(fila, filas)])
 
 
-def _estado(estado: dict) -> str:
+def _estado(estado: dict, estaticas) -> str:
     filas = []
     for clave, (nombre, origen) in ROTULOS.items():
         e = estado.get(clave)
         if not e:
             filas.append([nombre, origen, "⏳ pendiente", "", ""])
             continue
-        filas.append([nombre, origen, "✅ al día" if e["ok"] else "⚠️ falló hoy",
+        bien = "📌 estática" if clave in estaticas else "✅ al día"
+        filas.append([nombre, origen, bien if e["ok"] else "⚠️ falló",
                       e.get("ultima_ok", "nunca")[:16].replace("T", " "), e.get("resumen", "")])
     return tabla(["Fuente", "Origen", "Estado", "Última descarga correcta", "Contenido"], filas)
 
@@ -75,6 +77,17 @@ def _linea() -> str:
     return tabla(["Estación", "Última lectura", *(r for _, r in LINEA)], filas)
 
 
+def _erosion() -> str:
+    filas = [f for f in leer_csv(ciren_erosion.DIRECTORIO / "erosion_resumen.csv") if f["mapa"] == "erosion_actual"]
+    if not filas:
+        return "_Sin datos todavía._"
+    totales = {c: sum(float(f[c]) for f in filas) or 1 for c in ("ha_mapocho", "ha_maipo", "superficie_ha")}
+    def celda(f, c):
+        return f"{float(f[c]):,.0f}".replace(",", ".") + f" ({100 * float(f[c]) / totales[c]:.1f} %)".replace(".", ",")
+    return tabla(["Erosión actual", "Mapocho (ha)", "Maipo (ha)", "Total (ha)"],
+                 [[f["clase"].capitalize().replace("rosion", "rosión"), *(celda(f, c) for c in totales)] for f in filas])
+
+
 def _estaciones() -> str:
     cuenta = Counter((e["properties"]["tipo"] or "Sin tipo", e["properties"]["cauce"])
                      for e in leer_geojson(geo.GEO / "estaciones_dga.geojson") if e["properties"]["vigente"])
@@ -85,20 +98,20 @@ def _estaciones() -> str:
 
 
 def _catalogo() -> str:
-    filas = leer_csv(datos_gob.RUTA)
-    if not filas:
-        return "_Sin datos todavía._"
-    vacios = [o for o in datos_gob.ORGANISMOS if o not in {f["organismo"] for f in filas}]
-    conjuntos = defaultdict(dict)
-    for f in filas:
-        previo = conjuntos[f["organismo"]].get(f["pagina"], ("", ""))
-        conjuntos[f["organismo"]][f["pagina"]] = max(previo, (f["modificado"], f["conjunto"]))
     salida = []
-    for organismo, paginas in sorted(conjuntos.items()):
+    for organismo in datos_gob.ORGANISMOS:
+        ruta = datos_gob.ruta(organismo)
+        if not ruta.exists():
+            continue
+        paginas = {}
+        for f in leer_csv(ruta):
+            paginas[f["pagina"]] = max(paginas.get(f["pagina"], ("", "")), (f["modificado"], f["conjunto"]))
         recientes = sorted(((m, t, p) for p, (m, t) in paginas.items()), reverse=True)[:3]
-        salida.append([organismo, len(paginas), "<br>".join(f"[{t}]({p}) ({m})" for m, t, p in recientes)])
-    salida += [[o, 0, "Sin conjuntos sobre agua"] for o in vacios]
-    return tabla(["Organismo", "Conjuntos", "Modificados más recientemente"], salida)
+        relativa = ruta.relative_to(RAIZ)
+        salida.append([organismo, len(paginas), "<br>".join(f"[{t}]({p}) ({m})" for m, t, p in recientes)
+                       or "Sin conjuntos sobre agua", f"[`{ruta.name}`]({relativa})"])
+    return tabla(["Organismo", "Conjuntos", "Modificados más recientemente", "Archivo"], salida) if salida \
+        else "_Sin datos todavía._"
 
 
 def _archivos() -> str:
@@ -110,21 +123,27 @@ def _archivos() -> str:
         ("datos/geo/canales_riego.geojson", "Canales de riego de la Comisión Nacional de Riego"),
         ("datos/geo/agua_potable_rural.geojson", "Servicios sanitarios rurales, con arranques y beneficiarios"),
         ("datos/geo/indice_calidad_aguas.geojson", "Índice de calidad de aguas subterráneas en APR, 2014–2017"),
+        ("datos/suelo/suelos.geojson", "Suelos agrológicos: serie, profundidad, pendiente, erosión y clase de uso"),
+        ("datos/suelo/suelos.csv", "La misma información de suelos, sin geometría"),
+        ("datos/suelo/erosion_actual.geojson", "Erosión actual"),
+        ("datos/suelo/riesgo_erosion_actual.geojson", "Riesgo de erosión actual"),
+        ("datos/suelo/riesgo_erosion_potencial.geojson", "Riesgo de erosión potencial"),
+        ("datos/suelo/erosion_resumen.csv", "Superficie por clase de erosión, para cada mapa y cauce"),
         ("datos/calidad/dga_laboratorio.csv", "Resultados de laboratorio, una fila por muestra y parámetro"),
         ("datos/calidad/dga_en_linea/", "Lecturas instantáneas, un CSV por mes"),
-        ("datos/catalogo/datos_gob_cl.csv", "Archivos sobre agua en datos.gob.cl"),
+        ("datos/catalogo/", "Archivos sobre agua en datos.gob.cl, un CSV por organismo"),
         ("datos/estado.json", "Resultado de la última descarga de cada fuente"),
     ]
     return tabla(["Archivo", "Contenido"], [[f"[`{r}`]({r})" if (RAIZ / r).exists() else f"`{r}` (pendiente)", d]
                                              for r, d in descripciones])
 
 
-def generar(estado: dict) -> None:
+def generar(estado: dict, estaticas=()) -> None:
     escribir_si_cambia(RAIZ / "README.md", f"""<!-- Generado por mapocho_maipo/readme.py. No editar a mano. -->
 # mapocho-maipo-data
 
-Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial y calidad
-de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
+Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial, suelos
+y calidad de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
 
 **Última actualización: {ahora():%Y-%m-%d %H:%M} (hora de Chile).** Versión preliminar.
 
@@ -135,9 +154,10 @@ de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
 
 ## Estado de las fuentes
 
-{_estado(estado)}
+{_estado(estado, estaticas)}
 
-Si una fuente falla, se conservan los últimos datos descargados.
+Si una fuente falla, se conservan los últimos datos descargados. Las fuentes estáticas (📌) cambian rara vez y se
+vuelven a descargar cada 30 días.
 
 ## Calidad de agua: últimas lecturas en línea
 
@@ -159,6 +179,15 @@ detección. La serie completa, con todos los parámetros, está en
 
 GitHub muestra los archivos `.geojson` como mapa: abra las
 [estaciones](datos/geo/estaciones_dga.geojson) o las [subcuencas](datos/geo/subcuencas.geojson).
+
+## Suelos y erosión
+
+{_erosion()}
+
+Mapa de CIREN recortado a la cuenca. Es información estática: describe el estado del suelo en la fecha del estudio, no el
+actual. También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_actual.geojson) y
+[potencial](datos/suelo/riesgo_erosion_potencial.geojson), y el detalle de
+[suelos agrológicos](datos/suelo/suelos.csv) (serie, profundidad, pendiente y clase de uso).
 
 ## Qué publican los organismos en datos.gob.cl
 
