@@ -1,20 +1,20 @@
 {
  "datos_gob_cl": {
   "ok": true,
-  "intento": "2026-12-27T20:40-03:00",
-  "ultima_ok": "2026-12-27T20:40-03:00",
+  "intento": "2026-12-28T18:22-03:00",
+  "ultima_ok": "2026-12-28T18:22-03:00",
   "resumen": "SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 3 (conjuntos)"
  },
  "dga_en_linea": {
   "ok": false,
-  "intento": "2026-12-27T20:29-03:00",
-  "error": "ErrorFuente: DGASAT no responde (The read operation timed out)"
+  "intento": "2026-12-28T17:53-03:00",
+  "error": "ErrorFuente: 0 de 4 estaciones; 05722002-3: DGASAT: encabezado no reconocido ['Nro.', 'Fecha-Hora de Medicion', 'RIO MAPOCHO Temp.del Agua (ÂºC)', 'RIO MAPOCHO Caudal (m3/seg)', 'RIO MAPOCHO Conductividad especif.25Â° (us/cm)', 'RIO MAPOCHO PH (ph)', 'RIO MAPOCHO Turbiedad (NTU)']; 05737029-7: The r"
  },
  "dga_laboratorio": {
   "ok": true,
-  "intento": "2026-12-27T20:35-03:00",
-  "ultima_ok": "2026-12-27T20:35-03:00",
-  "resumen": "33 informes, 3028 resultados, última muestra 2026-12-17"
+  "intento": "2026-12-28T17:53-03:00",
+  "ultima_ok": "2026-12-28T17:53-03:00",
+  "resumen": "37 informes, 3500 resultados, última muestra 2026-12-22"
  },
  "cuencas": {
   "ok": true,
@@ -30,8 +30,8 @@
  },
  "estaciones_dga": {
   "ok": true,
-  "intento": "2026-12-27T20:35-03:00",
-  "ultima_ok": "2026-12-27T20:35-03:00",
+  "intento": "2026-12-28T17:53-03:00",
+  "ultima_ok": "2026-12-28T17:53-03:00",
   "resumen": "519 estaciones (385 vigentes)"
  },
  "canales_riego": {
@@ -42,8 +42,8 @@
  },
  "agua_potable_rural": {
   "ok": true,
-  "intento": "2026-12-27T20:36-03:00",
-  "ultima_ok": "2026-12-27T20:36-03:00",
+  "intento": "2026-12-28T17:53-03:00",
+  "ultima_ok": "2026-12-28T17:53-03:00",
   "resumen": "123 sistemas"
  },
  "indice_calidad": {
