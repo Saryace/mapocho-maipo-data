@@ -1,3 +1,9 @@
+## Datos consolidados abiertos 
+
+1. Laboratorio Ambiental: resultados de calidad de agua, leídos del catálogo JSON en https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json. Está al día, con la última muestra del 17 de diciembre.
+2. Red hidrométrica: las 519 estaciones, del servicio ArcGIS del MOP DGA/Red_Hidrometrica, capa 0 (https://rest-sit.mop.gob.cl/arcgis/rest/services/).
+3. Mapoteca Digital: los shapefiles de la cuenca y subcuencas y el índice de calidad de aguas 2014–2017, descargados de https://dga.mop.gob.cl/uploads/sites/13/2024/07/.
+
 <!-- Generado por mapocho_maipo/readme.py. No editar a mano. -->
 # mapocho-maipo-data
 
