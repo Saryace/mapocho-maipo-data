@@ -4,8 +4,7 @@
 2. Red hidrométrica: las 519 estaciones, del servicio ArcGIS del MOP DGA/Red_Hidrometrica, capa 0 (https://rest-sit.mop.gob.cl/arcgis/rest/services/).
 3. Mapoteca Digital: los shapefiles de la cuenca y subcuencas y el índice de calidad de aguas 2014–2017, descargados de https://dga.mop.gob.cl/uploads/sites/13/2024/07/.
 
-<!-- Generado por mapocho_maipo/readme.py. No editar a mano. -->
-# mapocho-maipo-data
+## Datos Mapocho Maipo
 
 Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial, suelos
 y calidad de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
