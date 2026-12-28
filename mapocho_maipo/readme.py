@@ -3,6 +3,7 @@ from __future__ import annotations
 
 from collections import Counter, defaultdict
 
+from . import mapa
 from .comun import DATOS, RAIZ, ahora, cauce_principal, escribir_si_cambia, leer_csv, leer_geojson
 from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, geo
 
@@ -151,6 +152,13 @@ y calidad de agua, descargada todos los días desde fuentes públicas con GitHub
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
 > de la DGA son preliminares. Una muestra de río no indica si el agua de la llave es potable: para eso, consulte al
 > [Ministerio de Salud](https://www.minsal.cl) y a la [SISS](https://www.siss.gob.cl).
+
+## Mapa
+
+{mapa.bloque()}
+
+Haga clic en un punto para ver la última medición de laboratorio de cada parámetro y su fecha. Las muestras no son
+simultáneas, y las que el informe entrega sin código de estación no aparecen en el mapa.
 
 ## Estado de las fuentes
 

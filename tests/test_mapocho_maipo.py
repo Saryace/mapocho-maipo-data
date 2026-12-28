@@ -5,10 +5,10 @@ import zipfile
 from pathlib import Path
 from unittest import mock
 
-from shapely.geometry import box
+from shapely.geometry import box, shape
 
 from mapocho_maipo import __main__ as principal
-from mapocho_maipo import arcgis, comun, importar_suelos, recorte
+from mapocho_maipo import arcgis, comun, importar_suelos, mapa, recorte
 from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea
 
 
@@ -85,6 +85,16 @@ class Suelos(unittest.TestCase):
             self.assertEqual((propiedades[0]["serie"], geometrias[0].area), ("nombseri", 40.5))
             kmz(Path(d) / "b.kmz", 5)
             self.assertRaises(comun.ErrorFuente, importar_suelos.leer, Path(d) / "b.kmz")
+
+
+class Mapa(unittest.TestCase):
+    def test_bloque_es_geojson_valido_y_liviano(self):
+        texto = mapa.bloque()
+        self.assertTrue(texto.startswith("```geojson\n") and texto.endswith("\n```"))
+        elementos = json.loads(texto[11:-4])["features"]
+        self.assertIn("Point", {e["geometry"]["type"] for e in elementos})
+        self.assertTrue(all(shape(e["geometry"]).is_valid for e in elementos))
+        self.assertLess(len(texto), 100_000)
 
 
 class EnLinea(unittest.TestCase):
