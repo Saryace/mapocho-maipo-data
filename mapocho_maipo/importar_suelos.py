@@ -1,6 +1,6 @@
 """python -m mapocho_maipo.importar_suelos Suelos_RM_V.kmz
 
-Convierte el KMZ de suelos agrológicos de la RM y Valparaíso en datos/suelo/suelos.geojson y suelos.csv.
+Convierte el KMZ del Estudio Agrológico de CIREN (RM y Valparaíso) en datos/suelo/estudio_agrologico_ciren.*
 Es una importación manual, de una sola vez. El KMZ original (61 MB) no se guarda en el repositorio.
 
 El archivo no cumple el estándar KML: sus coordenadas están en metros (UTM 19S, WGS84) y no en grados, por lo que
@@ -59,10 +59,10 @@ def main(ruta: str) -> None:
     propiedades, geometrias = leer(ruta)
     elementos = recortar(propiedades, geometrias, TOLERANCIA_M)
     elementos.sort(key=lambda e: e["properties"]["id"])
-    escribir_geojson(DIRECTORIO / "suelos.geojson", elementos)
-    escribir_csv(DIRECTORIO / "suelos.csv", list(elementos[0]["properties"]), [e["properties"] for e in elementos])
-    escribir_si_cambia(DIRECTORIO / "suelos.meta.json", json.dumps({
-        "archivo": Path(ruta).name, "sha256": hashlib.sha256(Path(ruta).read_bytes()).hexdigest(),
+    escribir_geojson(DIRECTORIO / "estudio_agrologico_ciren.geojson", elementos)
+    escribir_csv(DIRECTORIO / "estudio_agrologico_ciren.csv", list(elementos[0]["properties"]), [e["properties"] for e in elementos])
+    escribir_si_cambia(DIRECTORIO / "estudio_agrologico_ciren.meta.json", json.dumps({
+        "fuente": "Estudio Agrológico, CIREN", "archivo": Path(ruta).name, "sha256": hashlib.sha256(Path(ruta).read_bytes()).hexdigest(),
         "importado": f"{ahora():%Y-%m-%d}", "poligonos_originales": len(propiedades), "poligonos_en_la_cuenca": len(elementos),
     }, ensure_ascii=False, indent=1) + "\n")
     print(f"{len(elementos)} de {len(propiedades)} polígonos dentro de la cuenca")

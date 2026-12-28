@@ -124,8 +124,8 @@ def _archivos() -> str:
         ("datos/geo/canales_riego.geojson", "Canales de riego de la Comisión Nacional de Riego"),
         ("datos/geo/agua_potable_rural.geojson", "Servicios sanitarios rurales, con arranques y beneficiarios"),
         ("datos/geo/indice_calidad_aguas.geojson", "Índice de calidad de aguas subterráneas en APR, 2014–2017"),
-        ("datos/suelo/suelos.geojson", "Suelos agrológicos: serie, profundidad, pendiente, erosión y clase de uso"),
-        ("datos/suelo/suelos.csv", "La misma información de suelos, sin geometría"),
+        ("datos/suelo/estudio_agrologico_ciren.geojson", "Estudio Agrológico de CIREN: serie, profundidad, pendiente, erosión y clase de uso"),
+        ("datos/suelo/estudio_agrologico_ciren.csv", "Estudio Agrológico de CIREN, sin geometría"),
         ("datos/suelo/erosion_actual.geojson", "Erosión actual"),
         ("datos/suelo/riesgo_erosion_actual.geojson", "Riesgo de erosión actual"),
         ("datos/suelo/riesgo_erosion_potencial.geojson", "Riesgo de erosión potencial"),
@@ -194,8 +194,8 @@ GitHub muestra los archivos `.geojson` como mapa: abra las
 
 Mapa de CIREN recortado a la cuenca. Es información estática: describe el estado del suelo en la fecha del estudio, no el
 actual. También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_actual.geojson) y
-[potencial](datos/suelo/riesgo_erosion_potencial.geojson), y el detalle de
-[suelos agrológicos](datos/suelo/suelos.csv) (serie, profundidad, pendiente y clase de uso).
+[potencial](datos/suelo/riesgo_erosion_potencial.geojson), y el
+[Estudio Agrológico de CIREN](datos/suelo/estudio_agrologico_ciren.csv) (serie, profundidad, pendiente y clase de uso).
 
 ## Qué publican los organismos en datos.gob.cl
 

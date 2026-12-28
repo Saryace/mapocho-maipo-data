@@ -20,14 +20,14 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
 Las fuentes `cuencas`, `red_hidrica`, `canales_riego`, `indice_calidad` y `erosion` son estáticas: se renuevan cada 30 días.
 Para forzar una descarga, nómbrela: `python -m mapocho_maipo erosion`.
 
-## Suelos agrológicos (importación manual)
+## Estudio Agrológico de CIREN (importación manual)
 
-`datos/suelo/suelos.geojson` y `suelos.csv` provienen del archivo `Suelos_RM_V.kmz` (2017), aportado por quien mantiene el
+`datos/suelo/estudio_agrologico_ciren.geojson` y `.csv` provienen del archivo `Suelos_RM_V.kmz` (2017), aportado por quien mantiene el
 repositorio, con 11.579 polígonos de la Región Metropolitana y Valparaíso. Se importó una vez con
-`python -m mapocho_maipo.importar_suelos Suelos_RM_V.kmz`; la huella del original está en `suelos.meta.json`.
+`python -m mapocho_maipo.importar_suelos Suelos_RM_V.kmz`; la huella del original está en `estudio_agrologico_ciren.meta.json`.
 
-- **Origen.** El archivo no indica autor ni licencia. Sus campos (`mslink`, `simbseri`, `textcaus`) coinciden con los del
-  estudio agrológico de CIREN. Confirme las condiciones de uso con CIREN antes de redistribuirlo.
+- **Origen.** Estudio Agrológico de CIREN, según indicó quien aportó el archivo; el KMZ no lo declara, pero sus campos
+  coinciden con los de CIREN. Cite a CIREN y consulte con esa institución las condiciones de uso.
 - **Coordenadas.** Están en metros y no en grados, como exige KML, y sin datum declarado. Se verificó que son UTM 19S en
   WGS84: la coincidencia de clases de uso con la capa CIREN 2024 es máxima sin desplazamiento.
 - **Cobertura.** No incluye O'Higgins ni la alta cordillera, así que no cubre toda la cuenca.
