@@ -3027,6 +3027,123 @@ informe,fecha_emision,fecha,hora,codigo_bna,lugar,clave,parametro,resultado,cali
 424/26,2026-12-22,2026-12-17,11:54,05735002-4,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,ph,pH,"7,51",,7.51,a 25 °C
 424/26,2026-12-22,2026-12-17,11:54,05735002-4,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,temperatura,Temperatura,"13,20",,13.2,°C
 424/26,2026-12-22,2026-12-17,11:54,05735002-4,ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS,turbiedad,Turbiedad,"30,4",,30.4,NTU
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Al,Aluminio (Al),"3,040",,3.04,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Al-d,Aluminio disuelto,"0,033",,0.033,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,As,Arsénico (As),"0,007",,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,As-d,Arsénico disuelto,"0,002",,0.002,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Ca+2,Calcio (Ca²⁺),"73,30",,73.3,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cl-,Cloruro (Cl⁻),"45,6",,45.6,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Co,Cobalto (Co),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cu,Cobre (Cu),"0,244",,0.244,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Cu-d,Cobre disuelto,"0,012",,0.012,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Fe,Hierro (Fe),"2,800",,2.8,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Hg,Mercurio (Hg),*,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,K+,Potasio (K⁺),"2,22",,2.22,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Mg+2,Magnesio (Mg²⁺),"8,74",,8.74,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Mn,Manganeso (Mn),"0,478",,0.478,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Mn-d,Manganeso disuelto,"0,283",,0.283,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Na+,Sodio (Na⁺),"15,20",,15.2,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Ni,Níquel (Ni),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Pb,Plomo (Pb),"0,006",,0.006,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,SO4-2,Sulfato (SO₄²⁻),"130,7",,130.7,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Se,Selenio (Se),**,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Zn,Zinc (Zn),"0,065",,0.065,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,Zn-d,Zinc disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,alcalinidad,Alcalinidad total,"65,0",,65.0,
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,conductividad,Conductividad,"561,0",,561.0,µS/cm a 25 °C
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,od,Oxígeno disuelto (mg/L),"9,18",,9.18,mg/L
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,od-sat,Oxígeno disuelto (% Sat),"92,6",,92.6,% Sat
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,ph,pH,"7,67",,7.67,a 25 °C
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,temperatura,Temperatura,"13,20",,13.2,°C
+428/26,2026-12-24,2026-12-18,10:56,,MP-2.2 Despues de Junta Estero Colina,turbiedad,Turbiedad,"211,5",,211.5,NTU
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Al,Aluminio (Al),"3,180",,3.18,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Al-d,Aluminio disuelto,"0,039",,0.039,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,As,Arsénico (As),"0,007",,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,As-d,Arsénico disuelto,"0,003",,0.003,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Ca+2,Calcio (Ca²⁺),"101,00",,101.0,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cl-,Cloruro (Cl⁻),"120,0",,120.0,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Co,Cobalto (Co),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cu,Cobre (Cu),"0,223",,0.223,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Cu-d,Cobre disuelto,"0,039",,0.039,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Fe,Hierro (Fe),"2,940",,2.94,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Fe-d,Hierro disuelto,"0,030",,0.03,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Hg,Mercurio (Hg),*,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,K+,Potasio (K⁺),"8,91",,8.91,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Mg+2,Magnesio (Mg²⁺),"11,90",,11.9,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Mn,Manganeso (Mn),"0,436",,0.436,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Mn-d,Manganeso disuelto,"0,196",,0.196,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Na+,Sodio (Na⁺),"32,90",,32.9,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Ni,Níquel (Ni),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,SO4-2,Sulfato (SO₄²⁻),"173,1",,173.1,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Se,Selenio (Se),**,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Zn,Zinc (Zn),"0,076",,0.076,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,Zn-d,Zinc disuelto,"0,013",,0.013,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,alcalinidad,Alcalinidad total,"148,0",,148.0,
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,conductividad,Conductividad,"1024,0",,1024.0,µS/cm a 25 °C
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,od,Oxígeno disuelto (mg/L),"8,25",,8.25,mg/L
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,od-sat,Oxígeno disuelto (% Sat),"92,3",,92.3,% Sat
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,ph,pH,"7,69",,7.69,a 25 °C
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,temperatura,Temperatura,"18,30",,18.3,°C
+428/26,2026-12-24,2026-12-18,11:55,,MP-2.3 Despues de junta Zanjón de la Aguada,turbiedad,Turbiedad,"210,7",,210.7,NTU
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Al,Aluminio (Al),"3,090",,3.09,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Al-d,Aluminio disuelto,"< 0,030",<,0.03,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,As,Arsénico (As),"0,007",,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,As-d,Arsénico disuelto,"0,003",,0.003,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Ca+2,Calcio (Ca²⁺),"104,00",,104.0,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cl-,Cloruro (Cl⁻),"95,4",,95.4,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Co,Cobalto (Co),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cu,Cobre (Cu),"0,239",,0.239,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Cu-d,Cobre disuelto,"0,029",,0.029,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Fe,Hierro (Fe),"2,760",,2.76,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Hg,Mercurio (Hg),*,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,K+,Potasio (K⁺),"5,57",,5.57,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Mg+2,Magnesio (Mg²⁺),"12,60",,12.6,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Mn,Manganeso (Mn),"0,427",,0.427,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Mn-d,Manganeso disuelto,"0,194",,0.194,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Na+,Sodio (Na⁺),"25,50",,25.5,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Ni,Níquel (Ni),"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,SO4-2,Sulfato (SO₄²⁻),"188,7",,188.7,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Se,Selenio (Se),**,sin_dato,,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Zn,Zinc (Zn),"0,074",,0.074,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,Zn-d,Zinc disuelto,"0,008",,0.008,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,alcalinidad,Alcalinidad total,"119,0",,119.0,
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,conductividad,Conductividad,"901,0",,901.0,µS/cm a 25 °C
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,od,Oxígeno disuelto (mg/L),"7,68",,7.68,mg/L
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,od-sat,Oxígeno disuelto (% Sat),"85,5",,85.5,% Sat
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,ph,pH,"7,92",,7.92,a 25 °C
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,temperatura,Temperatura,"18,80",,18.8,°C
+428/26,2026-12-24,2026-12-18,12:33,,MP-2 El Monte,turbiedad,Turbiedad,"163,5",,163.5,NTU
 429/26,2026-12-24,2026-12-19,14:11,,MP-2.1 Mapocho en Las Hualtatas (Bidón 1),Al,Aluminio (Al),"61,700",,61.7,mg/L
 429/26,2026-12-24,2026-12-19,14:11,,MP-2.1 Mapocho en Las Hualtatas (Bidón 1),Al-d,Aluminio disuelto,"61,200",,61.2,mg/L
 429/26,2026-12-24,2026-12-19,14:11,,MP-2.1 Mapocho en Las Hualtatas (Bidón 1),As,Arsénico (As),"0,006",,0.006,mg/L

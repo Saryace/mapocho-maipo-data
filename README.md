@@ -1,18 +1,10 @@
-## Datos consolidados abiertos 
-
-Repositorio que reúne datos de las Cuencas de Mapocho y Maipo
-Autora: Sara Acevedo (CEDEUS) + Claude para desarrollo de scripts reproducibles
-
-1. Laboratorio Ambiental: resultados de calidad de agua, leídos del catálogo JSON en https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/api/datos/informes.json. Está al día, con la última muestra del 17 de diciembre.
-2. Red hidrométrica: las 519 estaciones, del servicio ArcGIS del MOP DGA/Red_Hidrometrica, capa 0 (https://rest-sit.mop.gob.cl/arcgis/rest/services/).
-3. Mapoteca Digital: los shapefiles de la cuenca y subcuencas y el índice de calidad de aguas 2014–2017, descargados de https://dga.mop.gob.cl/uploads/sites/13/2024/07/.
-
-## Datos Mapocho Maipo
+<!-- Generado por mapocho_maipo/readme.py. No editar a mano. -->
+# mapocho-maipo-data
 
 Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial, suelos
 y calidad de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
 
-**Última actualización: 2026-12-28 18:22 (hora de Chile).** Versión preliminar.
+**Última actualización: 2026-12-29 15:09 (hora de Chile).** Versión preliminar.
 
 > [!IMPORTANT]
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
@@ -34,14 +26,14 @@ simultáneas, y las que el informe entrega sin código de estación no aparecen 
 | --- | --- | --- | --- | --- |
 | Cuenca y subcuencas | DGA, Mapoteca Digital | 📌 estática | 2026-12-27 20:35 | 5 subcuencas |
 | Red hídrica | MOP | 📌 estática | 2026-12-27 20:35 | 588 tramos de cauce |
-| Red hidrométrica | DGA | ✅ al día | 2026-12-28 17:53 | 519 estaciones (385 vigentes) |
+| Red hidrométrica | DGA | ✅ al día | 2026-12-29 15:08 | 519 estaciones (385 vigentes) |
 | Canales de riego | MINAGRI (CNR), vía MOP | 📌 estática | 2026-12-27 20:35 | 1037 canales |
-| Agua potable rural | MOP (DOH/SSR) | ✅ al día | 2026-12-28 17:53 | 123 sistemas |
+| Agua potable rural | MOP (DOH/SSR) | ✅ al día | 2026-12-29 15:08 | 123 sistemas |
 | Índice de Calidad de Aguas | DGA, Mapoteca Digital | 📌 estática | 2026-12-27 20:36 | 100 puntos (2014–2017) |
 | Erosión de suelos | CIREN (MINAGRI) | 📌 estática | 2026-12-27 20:50 | 3 mapas |
-| Laboratorio Ambiental | DGA | ✅ al día | 2026-12-28 17:53 | 37 informes, 3500 resultados, última muestra 2026-12-22 |
+| Laboratorio Ambiental | DGA | ✅ al día | 2026-12-29 15:08 | 38 informes, 3617 resultados, última muestra 2026-12-22 |
 | Sistema Hidrométrico en Línea | DGA, datos preliminares | ⚠️ falló | nunca | – |
-| Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-28 18:22 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 3 (conjuntos) |
+| Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-29 15:09 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 3 (conjuntos) |
 
 Si una fuente falla, se conservan los últimos datos descargados. Las fuentes estáticas (📌) cambian rara vez y se
 vuelven a descargar cada 30 días.
@@ -68,9 +60,9 @@ Una fecha entre paréntesis indica que esa variable no se ha actualizado desde e
 | 2026-12-19 15:29 | FRA NSCA OBS (Bidón 3) | 4,10 | 5423,0 | 7706,1 | 279,000 | 145,000 | 13,600 | 0,019 | 429/26 |
 | 2026-12-19 14:50 | MP-1 Mapocho en Los Almendros (Bidón 2) | 4,60 | 1664,0 | 1489,2 | 61,800 | 32,400 | 3,800 | 0,006 | 429/26 |
 | 2026-12-19 14:11 | MP-2.1 Mapocho en Las Hualtatas (Bidón 1) | 4,60 | 1494,0 | 1281,2 | 49,400 | 22,300 | 3,780 | 0,006 | 429/26 |
-| 2026-12-17 11:54 | ECO NSCA OBS- CANAL COLINA EN COMPUERTA VARGAS | 7,51 | 97,3 | 10,4 | 0,007 | 0,076 | 1,760 | 0,004 | 424/26 |
-| 2026-12-17 11:05 | MP1 - NSCA C - RIO MAPOCHO EN LOS ALMENDROS | 7,01 | 269,3 | 83,7 | 1,380 | 1,180 | 5,120 | 0,005 | 423/26 |
-| 2026-12-17 10:23 | EA NSCA OBS- ESTERO DEL ARRAYAN EN LA MONTOSA | 6,87 | 174,0 | 39,6 | 0,013 | 0,131 | 2,840 | 0,005 | 424/26 |
+| 2026-12-18 12:33 | MP-2 El Monte | 7,92 | 901,0 | 188,7 | 0,239 | 0,427 | 2,760 | 0,007 | 428/26 |
+| 2026-12-18 11:55 | MP-2.3 Despues de junta Zanjón de la Aguada | 7,69 | 1024,0 | 173,1 | 0,223 | 0,436 | 2,940 | 0,007 | 428/26 |
+| 2026-12-18 10:56 | MP-2.2 Despues de Junta Estero Colina | 7,67 | 561,0 | 130,7 | 0,244 | 0,478 | 2,800 | 0,007 | 428/26 |
 
 Se muestran las 15 más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
 detección. La serie completa, con todos los parámetros, está en
