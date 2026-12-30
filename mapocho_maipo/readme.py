@@ -267,12 +267,20 @@ La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_
 > Son datos preliminares: la DGA puede corregirlos, y un sensor puede fallar o descalibrarse. Cuando la DGA corrige una lectura
 > de los últimos {dga_linea.DIAS_DIARIOS} días, la copia de este repositorio se actualiza.
 
-### Últimas muestras de laboratorio
+### Laboratorio Ambiental de la DGA: últimas muestras
+
+Esta tabla no viene del visor ciudadano ni del Sistema Hidrométrico en Línea. Sale de los
+[informes del Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/): personas toman
+muestras de agua en terreno y el laboratorio las analiza, incluidos los metales. La columna «Informe» indica el número del
+informe de origen.
+
+Muchas de estas muestras también aparecen en el visor, que reúne datos de varios organismos. Por eso no conviene sumar ambas
+fuentes sin revisar si hay repetidas.
 
 {_laboratorio()}
 
 Se muestran las {MAX_MUESTRAS} más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
-detección. La serie completa, con todos los parámetros, está en
+detección, y «*», que el informe no entrega un valor numérico. La serie completa, con todos los parámetros, está en
 [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
 
 ## Datos de Cuenca

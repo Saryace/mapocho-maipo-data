@@ -14,7 +14,7 @@ los ríos **Mapocho** y **Maipo**.
 | [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
 | [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
-**Última actualización: 2026-12-30 18:54 (hora de Chile).** Versión preliminar.
+**Última actualización: 2026-12-30 18:59 (hora de Chile).** Versión preliminar.
 
 > [!IMPORTANT]
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
@@ -105,7 +105,15 @@ La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_
 > Son datos preliminares: la DGA puede corregirlos, y un sensor puede fallar o descalibrarse. Cuando la DGA corrige una lectura
 > de los últimos 10 días, la copia de este repositorio se actualiza.
 
-### Últimas muestras de laboratorio
+### Laboratorio Ambiental de la DGA: últimas muestras
+
+Esta tabla no viene del visor ciudadano ni del Sistema Hidrométrico en Línea. Sale de los
+[informes del Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/): personas toman
+muestras de agua en terreno y el laboratorio las analiza, incluidos los metales. La columna «Informe» indica el número del
+informe de origen.
+
+Muchas de estas muestras también aparecen en el visor, que reúne datos de varios organismos. Por eso no conviene sumar ambas
+fuentes sin revisar si hay repetidas.
 
 | Fecha | Lugar | pH | CE (µS/cm) | SO₄²⁻ (mg/L) | Cu total (mg/L) | Mn total (mg/L) | Fe total (mg/L) | As total (mg/L) | Informe |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -126,7 +134,7 @@ La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_
 | 2026-12-21 10:09 | MA-06 | 7,10 | 1069,0 | * | 0,863 | 1,340 | 9,610 | * | 432/26 |
 
 Se muestran las 15 más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
-detección. La serie completa, con todos los parámetros, está en
+detección, y «*», que el informe no entrega un valor numérico. La serie completa, con todos los parámetros, está en
 [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
 
 ## Datos de Cuenca
