@@ -1,4 +1,5 @@
-"""Mapas del README: bloques ```geojson, que GitHub dibuja como mapas interactivos. Hay uno por fuente de datos.
+"""Mapas del README: bloques ```geojson, que GitHub dibuja como mapas interactivos. Hay uno por fuente de calidad del agua y
+otro con la infraestructura de la cuenca.
 
 Van embebidos en el README, por lo que se mantienen livianos: geometrías muy simplificadas y pocas propiedades.
 """
@@ -9,13 +10,12 @@ import json
 import shapely
 from shapely.geometry import Point, shape
 
-from .comun import cauce_principal, leer_csv, leer_geojson
-from .fuentes import dga_laboratorio, dga_linea, dga_visor, geo
+from .comun import leer_csv, leer_geojson
+from .fuentes import dga_linea, dga_visor, geo
 
 TOLERANCIA = 0.005  # grados, unos 500 m
-PARAMETROS = {"ph": "pH", "conductividad": "CE (µS/cm)", "SO4-2": "Sulfato (mg/L)", "Cu": "Cobre total (mg/L)",
-              "Mn": "Manganeso total (mg/L)", "Fe": "Hierro total (mg/L)", "As": "Arsénico total (mg/L)"}
-
+KM_CANAL = 5  # en el mapa van solo los canales más largos; el archivo los trae todos
+COLORES = {"canal": "#2a9d8f", "bocatoma": "#d1495b", "estacion": "#1d3557", "apr": "#e9a13b"}
 VISOR = {"Potencial de Hidrógeno": "pH", "Conductividad Eléctrica": "CE (µS/cm)", "Cobre Total": "Cobre total (mg/L)",
          "Manganeso Total": "Manganeso total (mg/L)"}
 LINEA = {"caudal_m3s": "Caudal (m³/s)", "ph": "pH", "conductividad_us_cm": "CE (µS/cm)",
@@ -28,22 +28,6 @@ def _elemento(geometria, propiedades: dict) -> dict:
     grilla = 0.0001 if geometria.geom_type == "Point" else 0.001
     return {"type": "Feature", "properties": propiedades,
             "geometry": json.loads(shapely.to_geojson(shapely.set_precision(geometria, grilla)))}
-
-
-def estaciones() -> list[dict]:
-    """Última medición por estación. Omite muestras sin código BNA: no se conoce su ubicación."""
-    red = {}
-    for e in leer_geojson(geo.GEO / "estaciones_dga.geojson"):
-        red.setdefault(e["properties"]["codigo_bna"][:8], e)
-    ultimas: dict[str, dict] = {}
-    for f in leer_csv(dga_laboratorio.RUTA):  # viene ordenado por fecha
-        codigo = f["codigo_bna"][:8]
-        if codigo in red and f["valor"] and f["clave"] in PARAMETROS:
-            ultimas.setdefault(codigo, {})[f["clave"]] = f"{f['resultado']} ({f['fecha']})"
-    return [_elemento(shape(red[c]["geometry"]), {"Fuente": "Laboratorio Ambiental", "Estación": red[c]["properties"]["nombre"], "Código BNA": c,
-                                                  "Cauce": cauce_principal(c),
-                                                  **{n: v[k] for k, n in PARAMETROS.items() if k in v}})
-            for c, v in sorted(ultimas.items())]
 
 
 def _rios() -> list[dict]:
@@ -100,11 +84,31 @@ def en_linea() -> str:
     return _bloque(_rios() + puntos) if puntos else "_Sin datos todavía._"
 
 
-def bloque() -> str:
+def cuenca() -> str:
+    """Infraestructura y límites de la cuenca, sin mediciones de calidad del agua."""
     subcuencas = leer_geojson(geo.GEO / "subcuencas.geojson")
     if not subcuencas:
         return "_Sin datos todavía._"
     bordes = shapely.coverage_simplify([shape(s["geometry"]) for s in subcuencas], TOLERANCIA)
-    elementos = [_elemento(g, {"Subcuenca": " ".join(s["properties"]["nombre"].split()), "Cauce": s["properties"]["cauce"]})
-                 for s, g in zip(subcuencas, bordes)]
-    return _bloque(elementos + _rios() + estaciones())
+    elementos = [_elemento(g, {"Subcuenca": " ".join(s["properties"]["nombre"].split()), "Cauce": s["properties"]["cauce"],
+                               "fill-opacity": 0.05})
+                 for s, g in zip(subcuencas, bordes)] + _rios()
+    for e in leer_geojson(geo.GEO / "canales_riego.geojson"):
+        if (e["properties"]["longitud_m"] or 0) >= KM_CANAL * 1000:
+            elementos.append(_elemento(shape(e["geometry"]).simplify(TOLERANCIA / 2),
+                                       {"Canal de riego": e["properties"]["nombre"], "stroke": COLORES["canal"]}))
+    for e in leer_geojson(geo.GEO / "bocatomas.geojson"):
+        tipo = {"Tipo": e["properties"]["tipo"]} if e["properties"]["tipo"] else {}
+        elementos.append(_elemento(shape(e["geometry"]), {"Bocatoma": e["properties"]["canal"], **tipo,
+                                                          "marker-color": COLORES["bocatoma"]}))
+    estaciones: dict[str, tuple] = {}  # una estación figura una vez por cada tipo de medición
+    for e in leer_geojson(geo.GEO / "estaciones_dga.geojson"):
+        if e["properties"]["vigente"]:
+            estaciones.setdefault(e["properties"]["codigo_bna"], (e, []))[1].append(e["properties"]["tipo"] or "Sin tipo")
+    for codigo, (e, tipos) in estaciones.items():
+        elementos.append(_elemento(shape(e["geometry"]), {"Estación DGA": e["properties"]["nombre"], "Código BNA": codigo,
+                                                          "Tipo": ", ".join(tipos), "marker-color": COLORES["estacion"]}))
+    for e in leer_geojson(geo.GEO / "agua_potable_rural.geojson"):
+        elementos.append(_elemento(shape(e["geometry"]), {"Agua potable rural": e["properties"]["nombre"],
+                                                          "marker-color": COLORES["apr"]}))
+    return _bloque(elementos)

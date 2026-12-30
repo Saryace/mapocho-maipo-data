@@ -9,7 +9,7 @@ from shapely.geometry import box, shape
 
 from mapocho_maipo import __main__ as principal
 from mapocho_maipo import arcgis, comun, importar_suelos, mapa, recorte
-from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea, dga_visor
+from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea, dga_visor, geo
 
 
 class Resultados(unittest.TestCase):
@@ -117,13 +117,30 @@ class Suelos(unittest.TestCase):
 
 
 class Mapa(unittest.TestCase):
-    def test_bloque_es_geojson_valido_y_liviano(self):
-        texto = mapa.bloque()
+    def test_cuenca_muestra_infraestructura_y_no_calidad(self):
+        texto = mapa.cuenca()
         self.assertTrue(texto.startswith("```geojson\n") and texto.endswith("\n```"))
         elementos = json.loads(texto[11:-4])["features"]
-        self.assertIn("Point", {e["geometry"]["type"] for e in elementos})
         self.assertTrue(all(shape(e["geometry"]).is_valid for e in elementos))
-        self.assertLess(len(texto), 100_000)
+        claves = {k for e in elementos for k in e["properties"]}
+        self.assertLessEqual({"Bocatoma", "Canal de riego", "Estación DGA", "Agua potable rural", "Subcuenca"}, claves)
+        self.assertFalse(claves & {*mapa.VISOR.values(), *mapa.LINEA.values()})
+        self.assertLess(len(texto), 270_000)
+
+    def test_bocatoma_usa_las_coordenadas_del_registro(self):
+        propiedades = {"cod_boc": "0574001", "nom_can": "A", "tip_boc": "S/I", "tip_cap": "Gravitacional", "huso": "19S",
+                       "datum": "PSAD56", "este": 383663.0, "norte": 6288200.0}
+        capa = [{"type": "Feature", "properties": propiedades, "geometry": {"type": "Point", "coordinates": [-70.88, -33.77]}}]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(geo, "leer_capa", lambda *a, **k: capa), \
+                mock.patch.object(geo, "_cuenca", lambda c=geo._cuenca(): c), mock.patch.object(geo, "GEO", Path(d)):
+            geo.bocatomas()
+            e, = comun.leer_geojson(Path(d) / "bocatomas.geojson")
+            x, y = e["geometry"]["coordinates"]
+            self.assertAlmostEqual(x, -70.257, places=1)
+            self.assertAlmostEqual(y, -33.540, places=2)
+            self.assertIsNone(e["properties"]["tipo"])
+            propiedades["datum"] = "WGS84"
+            self.assertRaises(comun.ErrorFuente, geo.bocatomas)
 
     def test_un_mapa_por_fuente(self):
         for texto, fuente in ((mapa.visor(), "Visor ciudadano"), (mapa.en_linea(), "Sistema Hidrométrico en Línea")):

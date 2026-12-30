@@ -13,6 +13,7 @@ ROTULOS = {
     "red_hidrica": ("Red hídrica", "MOP"),
     "estaciones_dga": ("Red hidrométrica", "DGA"),
     "canales_riego": ("Canales de riego", "MINAGRI (CNR), vía MOP"),
+    "bocatomas": ("Bocatomas", "DGA, vía CNR y CIREN (MINAGRI)"),
     "agua_potable_rural": ("Agua potable rural", "MOP (DOH/SSR)"),
     "indice_calidad": ("Índice de Calidad de Aguas", "DGA, Mapoteca Digital"),
     "erosion": ("Erosión de suelos", "CIREN (MINAGRI)"),
@@ -162,6 +163,22 @@ def _catalogo() -> str:
         else "_Sin datos todavía._"
 
 
+def _capas() -> str:
+    def cuenta(nombre):
+        return len(leer_geojson(geo.GEO / nombre))
+    largos = sum((e["properties"]["longitud_m"] or 0) >= mapa.KM_CANAL * 1000 for e in leer_geojson(geo.GEO / "canales_riego.geojson"))
+    vigentes = {e["properties"]["codigo_bna"] for e in leer_geojson(geo.GEO / "estaciones_dga.geojson") if e["properties"]["vigente"]}
+    return tabla(["En el mapa", "Qué muestra", "Archivo completo"], [
+        ["Bocatoma", f"{cuenta('bocatomas.geojson')} puntos donde se saca agua de un río o estero hacia un canal",
+         "[`bocatomas.geojson`](datos/geo/bocatomas.geojson)"],
+        ["Canal de riego", f"Los {largos} canales de {mapa.KM_CANAL} km o más, de un total de {cuenta('canales_riego.geojson')}",
+         "[`canales_riego.geojson`](datos/geo/canales_riego.geojson)"],
+        ["Estación DGA", f"{len(vigentes)} estaciones vigentes: solo su ubicación y tipo", "[`estaciones_dga.geojson`](datos/geo/estaciones_dga.geojson)"],
+        ["Agua potable rural", f"{cuenta('agua_potable_rural.geojson')} sistemas", "[`agua_potable_rural.geojson`](datos/geo/agua_potable_rural.geojson)"],
+        ["Subcuenca y ríos", "Límites de las subcuencas, río Maipo y río Mapocho", "[`subcuencas.geojson`](datos/geo/subcuencas.geojson), "
+         "[`red_hidrica.geojson`](datos/geo/red_hidrica.geojson)"]])
+
+
 def _archivos() -> str:
     descripciones = [
         ("datos/geo/cuenca_maipo.geojson", "Contorno de la cuenca del Maipo (BNA 057), que incluye al Mapocho"),
@@ -169,6 +186,7 @@ def _archivos() -> str:
         ("datos/geo/red_hidrica.geojson", "Ríos y esteros"),
         ("datos/geo/estaciones_dga.geojson", "Estaciones de la DGA de todo tipo, vigentes y suspendidas"),
         ("datos/geo/canales_riego.geojson", "Canales de riego de la Comisión Nacional de Riego"),
+        ("datos/geo/bocatomas.geojson", "Bocatomas en ríos y esteros: canal, tipo y forma de captación"),
         ("datos/geo/agua_potable_rural.geojson", "Servicios sanitarios rurales, con arranques y beneficiarios"),
         ("datos/geo/indice_calidad_aguas.geojson", "Índice de calidad de aguas subterráneas en APR, 2014–2017"),
         ("datos/suelo/estudio_agrologico_ciren.geojson", "Estudio Agrológico de CIREN: serie, profundidad, pendiente, erosión y clase de uso"),
@@ -202,7 +220,7 @@ los ríos **Mapocho** y **Maipo**.
 | Sección | Qué contiene | Tipo |
 | --- | --- | --- |
 | [Calidad del Agua](#calidad-del-agua) | Mediciones en ríos, esteros y canales | Dinámicos: se consultan a diario |
-| [Datos de Cuenca](#datos-de-cuenca) | Subcuencas, cauces, estaciones, canales y agua potable rural | Estáticos: cambian poco |
+| [Datos de Cuenca](#datos-de-cuenca) | Subcuencas, cauces, bocatomas, canales, estaciones y agua potable rural | Estáticos: cambian poco |
 | [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
 | [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
@@ -301,11 +319,16 @@ detección, y «*», que el informe no entrega un valor numérico. La serie comp
 
 _Datos estáticos: cambian poco._
 
-{mapa.bloque()}
+Aquí está el territorio y su infraestructura: por dónde corre el agua, quién la saca y dónde se mide. No incluye mediciones;
+esas están en [Calidad del Agua](#calidad-del-agua).
 
-Este mapa muestra las subcuencas y, como puntos, las muestras del Laboratorio Ambiental de la DGA. Haga clic en un punto para
-ver la última medición de cada parámetro y su fecha. Las muestras no son
-simultáneas, y las que el informe entrega sin código de estación no aparecen en el mapa.
+{mapa.cuenca()}
+
+Haga clic en un elemento para ver qué es:
+
+{_capas()}
+
+GitHub también muestra como mapa cada archivo `.geojson` de esta tabla: ábralo para ver esa capa sola.
 
 El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las
 subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demás.
@@ -313,10 +336,6 @@ subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demá
 ### Estaciones de monitoreo de la DGA
 
 {_estaciones()}
-
-GitHub muestra los archivos `.geojson` como mapa: abra las
-[estaciones](datos/geo/estaciones_dga.geojson), las [subcuencas](datos/geo/subcuencas.geojson), los
-[canales de riego](datos/geo/canales_riego.geojson) o el [agua potable rural](datos/geo/agua_potable_rural.geojson).
 
 ## Datos Agronómicos
 
