@@ -13,6 +13,7 @@ ROTULOS = {
     "red_hidrica": ("Red hídrica", "MOP"),
     "estaciones_dga": ("Red hidrométrica", "DGA"),
     "canales_riego": ("Canales de riego", "MINAGRI (CNR), vía MOP"),
+    "bocatomas": ("Bocatomas", "DGA, vía CNR y CIREN (MINAGRI)"),
     "agua_potable_rural": ("Agua potable rural", "MOP (DOH/SSR)"),
     "indice_calidad": ("Índice de Calidad de Aguas", "DGA, Mapoteca Digital"),
     "erosion": ("Erosión de suelos", "CIREN (MINAGRI)"),
@@ -97,9 +98,32 @@ def _linea() -> str:
             celdas = []
             for v, _ in LINEA:
                 valor, hora = lecturas.get(v, ("", ""))
+                valor = valor.replace(".", ",")
                 celdas.append(f"{valor} ({hora[:10]})" if valor and hora[:10] != reciente[:10] else valor)
             filas.append([f"{nombre} ({codigo})", reciente.replace("T", " "), *celdas])
     return tabla(["Estación", "Última lectura", *(r for _, r in LINEA)], filas)
+
+
+def _variable_desde(lecturas: list[dict], variable: str, rotulo: str) -> str:
+    """Avisa si una variable empieza después que las demás."""
+    primera = min(f["fecha_hora"] for f in lecturas if f[variable])[:10]
+    return rotulo if primera == min(f["fecha_hora"] for f in lecturas)[:10] else f"{rotulo} (desde {primera})"
+
+
+def _linea_cobertura() -> str:
+    lecturas = defaultdict(list)
+    for archivo in sorted(dga_linea.DIRECTORIO.glob("*.csv")):
+        for f in leer_csv(archivo):
+            lecturas[f["codigo_bna"]].append(f)
+    if not lecturas:
+        return "_Sin datos todavía._"
+    filas = []
+    for codigo, nombre in dga_linea.ESTACIONES.items():
+        if propias := lecturas.get(codigo):
+            horas = [f["fecha_hora"] for f in propias]
+            filas.append([nombre, f"{len(propias):,}".replace(",", "."), min(horas)[:10], max(horas)[:10],
+                          ", ".join(_variable_desde(propias, v, r.split(" (")[0]) for v, r in LINEA if any(f[v] for f in propias))])
+    return tabla(["Estación", "Lecturas", "Desde", "Hasta", "Variables con datos"], filas)
 
 
 def _erosion() -> str:
@@ -139,6 +163,22 @@ def _catalogo() -> str:
         else "_Sin datos todavía._"
 
 
+def _capas() -> str:
+    def cuenta(nombre):
+        return len(leer_geojson(geo.GEO / nombre))
+    largos = sum((e["properties"]["longitud_m"] or 0) >= mapa.KM_CANAL * 1000 for e in leer_geojson(geo.GEO / "canales_riego.geojson"))
+    vigentes = {e["properties"]["codigo_bna"] for e in leer_geojson(geo.GEO / "estaciones_dga.geojson") if e["properties"]["vigente"]}
+    return tabla(["En el mapa", "Qué muestra", "Archivo completo"], [
+        ["Bocatoma", f"{cuenta('bocatomas.geojson')} puntos donde se saca agua de un río o estero hacia un canal",
+         "[`bocatomas.geojson`](datos/geo/bocatomas.geojson)"],
+        ["Canal de riego", f"Los {largos} canales de {mapa.KM_CANAL} km o más, de un total de {cuenta('canales_riego.geojson')}",
+         "[`canales_riego.geojson`](datos/geo/canales_riego.geojson)"],
+        ["Estación DGA", f"{len(vigentes)} estaciones vigentes: solo su ubicación y tipo", "[`estaciones_dga.geojson`](datos/geo/estaciones_dga.geojson)"],
+        ["Agua potable rural", f"{cuenta('agua_potable_rural.geojson')} sistemas", "[`agua_potable_rural.geojson`](datos/geo/agua_potable_rural.geojson)"],
+        ["Subcuenca y ríos", "Límites de las subcuencas, río Maipo y río Mapocho", "[`subcuencas.geojson`](datos/geo/subcuencas.geojson), "
+         "[`red_hidrica.geojson`](datos/geo/red_hidrica.geojson)"]])
+
+
 def _archivos() -> str:
     descripciones = [
         ("datos/geo/cuenca_maipo.geojson", "Contorno de la cuenca del Maipo (BNA 057), que incluye al Mapocho"),
@@ -146,6 +186,7 @@ def _archivos() -> str:
         ("datos/geo/red_hidrica.geojson", "Ríos y esteros"),
         ("datos/geo/estaciones_dga.geojson", "Estaciones de la DGA de todo tipo, vigentes y suspendidas"),
         ("datos/geo/canales_riego.geojson", "Canales de riego de la Comisión Nacional de Riego"),
+        ("datos/geo/bocatomas.geojson", "Bocatomas en ríos y esteros: canal, tipo y forma de captación"),
         ("datos/geo/agua_potable_rural.geojson", "Servicios sanitarios rurales, con arranques y beneficiarios"),
         ("datos/geo/indice_calidad_aguas.geojson", "Índice de calidad de aguas subterráneas en APR, 2014–2017"),
         ("datos/suelo/estudio_agrologico_ciren.geojson", "Estudio Agrológico de CIREN: serie, profundidad, pendiente, erosión y clase de uso"),
@@ -179,7 +220,7 @@ los ríos **Mapocho** y **Maipo**.
 | Sección | Qué contiene | Tipo |
 | --- | --- | --- |
 | [Calidad del Agua](#calidad-del-agua) | Mediciones en ríos, esteros y canales | Dinámicos: se consultan a diario |
-| [Datos de Cuenca](#datos-de-cuenca) | Subcuencas, cauces, estaciones, canales y agua potable rural | Estáticos: cambian poco |
+| [Datos de Cuenca](#datos-de-cuenca) | Subcuencas, cauces, bocatomas, canales, estaciones y agua potable rural | Estáticos: cambian poco |
 | [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
 | [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
@@ -205,6 +246,13 @@ elegir un punto se ve cómo han cambiado sus mediciones en el tiempo.
 **¿Cómo leerlo?** El visor muestra los valores tal como fueron informados y no dice si el agua es «buena» o «mala», porque
 sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa que el laboratorio informó un valor menor a 0,02.
 
+**Mapa del visor ciudadano**
+
+{mapa.visor()}
+
+Este mapa muestra solo estaciones del visor. Haga clic en un punto para ver quién informa y la última medición de pH, CE, cobre
+y manganeso, con su fecha, que puede ser de hace varios años. Las estaciones que el visor publica sin ubicación no aparecen.
+
 ### Respaldo en este repositorio
 
 Una [GitHub Action](.github/workflows/diario.yml) (una tarea automática) consulta las fuentes todos los días y guarda una
@@ -214,31 +262,73 @@ copia aquí. Así queda un respaldo con historial, aunque la página original ca
   y sus estaciones, en [`visor_estaciones.csv`](datos/calidad/visor_estaciones.csv).
 - **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
   en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-- **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
-  de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
+- **Con respaldo cada 6 horas:** las lecturas de cuatro estaciones del
+  [Sistema Hidrométrico en Línea](#sistema-hidrométrico-en-línea) de la DGA, en
+  [`dga_en_linea/`](datos/calidad/dga_en_linea/).
 
-### Últimas muestras de laboratorio
+Si una fuente no responde, se indica en [Estado de las fuentes](#estado-de-las-fuentes).
+
+### Sistema Hidrométrico en Línea
+
+El [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) de la DGA publica lo que
+miden los sensores instalados en los ríos, con una lectura cada 30 minutos aproximadamente. A diferencia del visor y del
+laboratorio, aquí no hay muestras de agua analizadas ni metales: son mediciones automáticas de caudal, pH, conductividad
+eléctrica (CE), turbiedad y temperatura. Sirven para ver cambios rápidos en el río.
+
+**Mapa del Sistema Hidrométrico en Línea**
+
+{mapa.en_linea()}
+
+Este mapa muestra solo las cuatro estaciones con sensores que respalda este repositorio. Es una fuente distinta del visor. La
+ubicación de Rinconada de Maipú es aproximada: corresponde a una estación anterior del mismo lugar.
+
+**Última lectura de cada estación**
+
+{_linea()}
+
+Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día. «–» indica que la estación no entregó
+esa variable.
+
+**Qué hay guardado**
+
+{_linea_cobertura()}
+
+La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_linea/), con un archivo CSV por mes.
+
+> [!WARNING]
+> Son datos preliminares: la DGA puede corregirlos, y un sensor puede fallar o descalibrarse. Cuando la DGA corrige una lectura
+> de los últimos {dga_linea.DIAS_DIARIOS} días, la copia de este repositorio se actualiza.
+
+### Laboratorio Ambiental de la DGA: últimas muestras
+
+Esta tabla no viene del visor ciudadano ni del Sistema Hidrométrico en Línea. Sale de los
+[informes del Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/): personas toman
+muestras de agua en terreno y el laboratorio las analiza, incluidos los metales. La columna «Informe» indica el número del
+informe de origen.
+
+Muchas de estas muestras también aparecen en el visor, que reúne datos de varios organismos. Por eso no conviene sumar ambas
+fuentes sin revisar si hay repetidas.
 
 {_laboratorio()}
 
 Se muestran las {MAX_MUESTRAS} más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
-detección. La serie completa, con todos los parámetros, está en
+detección, y «*», que el informe no entrega un valor numérico. La serie completa, con todos los parámetros, está en
 [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-
-### Últimas lecturas en línea
-
-{_linea()}
-
-Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día.
 
 ## Datos de Cuenca
 
 _Datos estáticos: cambian poco._
 
-{mapa.bloque()}
+Aquí está el territorio y su infraestructura: por dónde corre el agua, quién la saca y dónde se mide. No incluye mediciones;
+esas están en [Calidad del Agua](#calidad-del-agua).
 
-Haga clic en un punto para ver la última medición de laboratorio de cada parámetro y su fecha. Las muestras no son
-simultáneas, y las que el informe entrega sin código de estación no aparecen en el mapa.
+{mapa.cuenca()}
+
+Haga clic en un elemento para ver qué es:
+
+{_capas()}
+
+GitHub también muestra como mapa cada archivo `.geojson` de esta tabla: ábralo para ver esa capa sola.
 
 El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las
 subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demás.
@@ -246,10 +336,6 @@ subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demá
 ### Estaciones de monitoreo de la DGA
 
 {_estaciones()}
-
-GitHub muestra los archivos `.geojson` como mapa: abra las
-[estaciones](datos/geo/estaciones_dga.geojson), las [subcuencas](datos/geo/subcuencas.geojson), los
-[canales de riego](datos/geo/canales_riego.geojson) o el [agua potable rural](datos/geo/agua_potable_rural.geojson).
 
 ## Datos Agronómicos
 

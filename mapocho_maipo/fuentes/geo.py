@@ -6,6 +6,7 @@ import zipfile
 from datetime import datetime, timezone
 
 import shapefile
+from pyproj import Transformer
 
 from ..arcgis import en_poligonos, leer_capa
 from ..comun import (DATOS, ErrorFuente, cauce_principal, descargar, escribir_geojson,
@@ -17,6 +18,7 @@ MOP = "https://rest-sit.mop.gob.cl/arcgis/rest/services/"
 RED_HIDRICA = MOP + "MAPA_BASE/RED_HIDROGRAFICA/MapServer/10"
 ESTACIONES = MOP + "DGA/Red_Hidrometrica/MapServer/0"
 CANALES = MOP + "DOH/Canales_CNR/MapServer/0"
+BOCATOMAS = "https://esri.ciren.cl/server/rest/services/IDEMINAGRI/INFRAESTRUCTURA_RIEGO/MapServer/0"
 AGUA_RURAL = MOP + "DOH/APR/MapServer/0"
 CAJA = (-71.75, -34.35, -69.7, -32.85)  # oeste, sur, este, norte
 
@@ -101,6 +103,31 @@ def canales() -> str:
     capa.sort(key=lambda e: e["properties"]["codigo"] or "")
     escribir_geojson(GEO / "canales_riego.geojson", capa)
     return f"{len(capa)} canales"
+
+
+def bocatomas() -> str:
+    """Bocatomas en ríos y esteros: catastro de la DGA, publicado por la CNR en el servidor de CIREN.
+
+    La posición que entrega el servidor está cruzada entre registros (queda a decenas de km del canal que nombra), así que
+    se usan las coordenadas UTM del propio registro, convertidas desde PSAD56.
+    """
+    contorno = _cuenca()
+    a_wgs84 = Transformer.from_crs("EPSG:24879", "EPSG:4326", always_xy=True)
+    salida = []
+    for e in leer_capa(BOCATOMAS, "cod_cuen='057'"):
+        p = {k: None if v == "S/I" else v for k, v in e["properties"].items()}
+        if (p["huso"], p["datum"]) != ("19S", "PSAD56"):
+            raise ErrorFuente(f"bocatoma {p['cod_boc']}: coordenadas en {p['huso']} {p['datum']}, se esperaba 19S PSAD56")
+        punto = [round(c, 5) for c in a_wgs84.transform(p["este"], p["norte"])]
+        if en_poligonos(punto, contorno):
+            salida.append({"type": "Feature", "geometry": {"type": "Point", "coordinates": punto}, "properties": {
+                "codigo": p["cod_boc"], "canal": p["nom_can"], "tipo": p["tip_boc"], "captacion": p["tip_cap"],
+                "cauce": cauce_principal(p["cod_boc"])}})
+    if not salida:
+        raise ErrorFuente("ninguna bocatoma cae dentro de la cuenca")
+    salida.sort(key=lambda e: e["properties"]["codigo"])
+    escribir_geojson(GEO / "bocatomas.geojson", salida)
+    return f"{len(salida)} bocatomas"
 
 
 def agua_potable_rural() -> str:

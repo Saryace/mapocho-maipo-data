@@ -9,7 +9,7 @@ from shapely.geometry import box, shape
 
 from mapocho_maipo import __main__ as principal
 from mapocho_maipo import arcgis, comun, importar_suelos, mapa, recorte
-from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea, dga_visor
+from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea, dga_visor, geo
 
 
 class Resultados(unittest.TestCase):
@@ -117,13 +117,37 @@ class Suelos(unittest.TestCase):
 
 
 class Mapa(unittest.TestCase):
-    def test_bloque_es_geojson_valido_y_liviano(self):
-        texto = mapa.bloque()
+    def test_cuenca_muestra_infraestructura_y_no_calidad(self):
+        texto = mapa.cuenca()
         self.assertTrue(texto.startswith("```geojson\n") and texto.endswith("\n```"))
         elementos = json.loads(texto[11:-4])["features"]
-        self.assertIn("Point", {e["geometry"]["type"] for e in elementos})
         self.assertTrue(all(shape(e["geometry"]).is_valid for e in elementos))
-        self.assertLess(len(texto), 100_000)
+        claves = {k for e in elementos for k in e["properties"]}
+        self.assertLessEqual({"Bocatoma", "Canal de riego", "Estación DGA", "Agua potable rural", "Subcuenca"}, claves)
+        self.assertFalse(claves & {*mapa.VISOR.values(), *mapa.LINEA.values()})
+        self.assertLess(len(texto), 270_000)
+
+    def test_bocatoma_usa_las_coordenadas_del_registro(self):
+        propiedades = {"cod_boc": "0574001", "nom_can": "A", "tip_boc": "S/I", "tip_cap": "Gravitacional", "huso": "19S",
+                       "datum": "PSAD56", "este": 383663.0, "norte": 6288200.0}
+        capa = [{"type": "Feature", "properties": propiedades, "geometry": {"type": "Point", "coordinates": [-70.88, -33.77]}}]
+        with tempfile.TemporaryDirectory() as d, mock.patch.object(geo, "leer_capa", lambda *a, **k: capa), \
+                mock.patch.object(geo, "_cuenca", lambda c=geo._cuenca(): c), mock.patch.object(geo, "GEO", Path(d)):
+            geo.bocatomas()
+            e, = comun.leer_geojson(Path(d) / "bocatomas.geojson")
+            x, y = e["geometry"]["coordinates"]
+            self.assertAlmostEqual(x, -70.257, places=1)
+            self.assertAlmostEqual(y, -33.540, places=2)
+            self.assertIsNone(e["properties"]["tipo"])
+            propiedades["datum"] = "WGS84"
+            self.assertRaises(comun.ErrorFuente, geo.bocatomas)
+
+    def test_un_mapa_por_fuente(self):
+        for texto, fuente in ((mapa.visor(), "Visor ciudadano"), (mapa.en_linea(), "Sistema Hidrométrico en Línea")):
+            puntos = [e for e in json.loads(texto[11:-4])["features"] if e["geometry"]["type"] == "Point"]
+            self.assertEqual({p["properties"]["Fuente"] for p in puntos}, {fuente})
+            self.assertLess(len(texto), 200_000)  # GitHub corta el README a los 512 KB
+        self.assertEqual(len(puntos), len(dga_linea.ESTACIONES))
 
 
 class EnLinea(unittest.TestCase):
@@ -136,6 +160,26 @@ class EnLinea(unittest.TestCase):
         self.assertEqual(len(registros), 1)  # la fila sin lecturas se descarta
         self.assertEqual((registros[0]["fecha_hora"], registros[0]["ph"], registros[0]["caudal_m3s"]),
                          ("2026-12-26T10:44", "7.1", ""))
+
+    def test_encabezado_real(self):
+        """Encabezados copiados del sitio el 30-12-2026: traen el nombre del río antes de la variable."""
+        casos = {
+            "RIO MAPOCHO Temp.del Agua (ºC)": "temperatura_agua_c", "RIO MAPOCHO Caudal (m3/seg)": "caudal_m3s",
+            "PC RIO MAPOC Caudal (m3/seg)": "caudal_m3s", "RIO MAPOCHO PH (ph)": "ph",
+            "RIO MAIPO EN Conductividad especif.25° (us/cm)": "conductividad_us_cm",
+            "RIO MAPOCHO Turbiedad (NTU)": "turbiedad_ntu", "Nro.": None, "Fecha-Hora de Medicion": None,
+            "Temp.del Aire (ºC)": None, "Temp. Sonda (ºC)": None, "Q Pronost - 3ra Ecuación (m3/seg)": None,
+        }
+        self.assertEqual({r: dga_linea.variable(r) for r in casos}, casos)
+        filas = [["1", "28/12/2026 00:14", "14.700", "11.774", "204.000", "7.580", "426.000"]]
+        encabezado = ["Nro.", "Fecha-Hora de Medicion", "RIO MAPOCHO Temp.del Agua (ºC)", "RIO MAPOCHO Caudal (m3/seg)",
+                      "RIO MAPOCHO Conductividad especif.25° (us/cm)", "RIO MAPOCHO PH (ph)", "RIO MAPOCHO Turbiedad (NTU)"]
+        self.assertEqual(dga_linea.normalizar("05722002-3", encabezado, filas), [{
+            "codigo_bna": "05722002-3", "fecha_hora": "2026-12-28T00:14", "caudal_m3s": "11.774",
+            "conductividad_us_cm": "204.000", "ph": "7.580", "turbiedad_ntu": "426.000", "temperatura_agua_c": "14.700"}])
+
+    def test_decodifica(self):
+        self.assertEqual([dga_linea.decodificar("ºC".encode(c)) for c in ("utf-8", "latin-1")], ["ºC", "ºC"])
 
     def test_formulario(self):
         ocultos, casillas = dga_linea.leer_formulario(

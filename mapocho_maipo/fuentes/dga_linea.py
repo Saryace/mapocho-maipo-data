@@ -10,26 +10,36 @@ import re
 import time
 import urllib.request
 from collections import defaultdict
+from concurrent.futures import ThreadPoolExecutor
 from datetime import timedelta
 
-from ..comun import AGENTE, DATOS, ErrorFuente, ahora, descargar, escribir_csv, leer_csv
+from ..comun import DATOS, ErrorFuente, ahora, descargar, escribir_csv, leer_csv
 
 BASE = "https://snia.mop.gob.cl/dgasat/pages/dgasat_param/"
 DIRECTORIO = DATOS / "calidad" / "dga_en_linea"
-DIAS_INICIALES, DIAS_DIARIOS = 30, 4
+DIAS_INICIALES, DIAS_DIARIOS = 60, 10  # el traslape cubre caídas de varios días; lo repetido se reemplaza
+SIMULTANEAS = 2  # estaciones a la vez
 ESTACIONES = {
     "05722002-3": "Río Mapocho en Los Almendros",
     "05737029-7": "Río Mapocho en Rinconada de Maipú",
     "05710001-K": "Río Maipo en El Manzano",
     "05748001-7": "Río Maipo en Cabimbao",
 }
-VARIABLES = {"caudal_m3s": r"^caudal", "conductividad_us_cm": r"^conductiv", "ph": r"^ph\b",
-             "turbiedad_ntu": r"^turb", "temperatura_agua_c": r"^temp.*agua"}
+# en las tablas el rótulo viene precedido por el nombre del río: «RIO MAPOCHO PH (ph)»
+VARIABLES = {"caudal_m3s": r"\bcaudal\b", "conductividad_us_cm": r"\bconductiv", "ph": r"\bph\b",
+             "turbiedad_ntu": r"\bturb", "temperatura_agua_c": r"\btemp\S*\s*agua"}
 COLUMNAS = ["codigo_bna", "fecha_hora", *VARIABLES]
 
 
 def _texto(celda: str) -> str:
     return " ".join(html.unescape(re.sub(r"<[^>]+>", " ", celda)).split())
+
+
+def decodificar(crudo: bytes) -> str:
+    try:
+        return crudo.decode("utf-8")
+    except UnicodeDecodeError:
+        return crudo.decode("latin-1")
 
 
 def variable(rotulo: str) -> str | None:
@@ -86,7 +96,7 @@ def consultar(codigo: str, desde, hasta) -> list[dict]:
     abridor = urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
 
     def pagina(ruta, campos=None):
-        return descargar(BASE + ruta, campos, abridor, tiempo=60).decode("latin-1")
+        return decodificar(descargar(BASE + ruta, campos, abridor, tiempo=60))
 
     estaciones = {"estacion1": codigo, "estacion2": "-1", "estacion3": "-1", "accion": "refresca"}
     pagina("dgasat_param.jsp?param=1")
@@ -106,7 +116,10 @@ def consultar(codigo: str, desde, hasta) -> list[dict]:
     encabezado, filas = leer_tabla(primera)
     for n in range(2, int(total.group(1)) + 1):
         time.sleep(1)  # una página a la vez, sin apurar al servidor
-        filas += leer_tabla(pagina(f"dgasat_param_tablas_instantaneos.jsp?pag={n}"))[1]
+        nuevas = leer_tabla(pagina(f"dgasat_param_tablas_instantaneos.jsp?pag={n}"))[1]
+        if not nuevas:
+            raise ErrorFuente(f"DGASAT {codigo}: la página {n} de {total.group(1)} llegó vacía")
+        filas += nuevas
     return normalizar(codigo, encabezado, filas)
 
 
@@ -124,20 +137,21 @@ def guardar(registros: list[dict]) -> None:
 def actualizar() -> str:
     hoy = ahora().date()
     try:  # si el sitio no responde, no vale la pena intentarlo estación por estación
-        urllib.request.urlopen(urllib.request.Request(BASE + "dgasat_param.jsp?param=1", headers={"User-Agent": AGENTE}),
-                               timeout=15).close()
+        descargar(BASE + "dgasat_param.jsp?param=1", tiempo=60)
     except OSError as e:
         raise ErrorFuente(f"DGASAT no responde ({e})") from e
     conocidas = {r["codigo_bna"] for a in DIRECTORIO.glob("*.csv") for r in leer_csv(a)}
     total, fallas = 0, []
-    for codigo in ESTACIONES:
-        dias = DIAS_DIARIOS if codigo in conocidas else DIAS_INICIALES
-        try:
-            registros = consultar(codigo, hoy - timedelta(days=dias), hoy)
-            guardar(registros)
-            total += len(registros)
-        except (OSError, ErrorFuente) as e:
-            fallas.append(f"{codigo}: {e}")
+    with ThreadPoolExecutor(SIMULTANEAS) as grupo:
+        tareas = {c: grupo.submit(consultar, c, hoy - timedelta(days=DIAS_DIARIOS if c in conocidas else DIAS_INICIALES), hoy)
+                  for c in ESTACIONES}
+        for codigo, tarea in tareas.items():
+            try:
+                registros = tarea.result()
+                guardar(registros)
+                total += len(registros)
+            except (OSError, ErrorFuente) as e:
+                fallas.append(f"{codigo}: {e}")
     if fallas:
         raise ErrorFuente(f"{len(ESTACIONES) - len(fallas)} de {len(ESTACIONES)} estaciones; " + "; ".join(fallas))
     return f"{len(ESTACIONES)} estaciones, {total} registros consultados"

@@ -15,6 +15,7 @@ FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "red_hidrica": geo.red_hidrica,
     "estaciones_dga": geo.estaciones,
     "canales_riego": geo.canales,
+    "bocatomas": geo.bocatomas,
     "agua_potable_rural": geo.agua_potable_rural,
     "indice_calidad": geo.indice_calidad,
     "erosion": ciren_erosion.actualizar,
@@ -23,7 +24,7 @@ FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "dga_en_linea": dga_linea.actualizar,
     "datos_gob_cl": datos_gob.actualizar,
 }
-ESTATICAS = {"cuencas", "red_hidrica", "canales_riego", "indice_calidad", "erosion"}  # se renuevan cada DIAS_ESTATICAS
+ESTATICAS = {"cuencas", "red_hidrica", "canales_riego", "bocatomas", "indice_calidad", "erosion"}  # se renuevan cada DIAS_ESTATICAS
 DIAS_ESTATICAS = 30
 ESTADO = DATOS / "estado.json"
 
