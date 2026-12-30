@@ -143,8 +143,18 @@ def generar(estado: dict, estaticas=()) -> None:
     escribir_si_cambia(RAIZ / "README.md", f"""<!-- Generado por mapocho_maipo/readme.py. No editar a mano. -->
 # mapocho-maipo-data
 
-Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial, suelos
-y calidad de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
+Este repositorio es un esfuerzo por resumir los datos públicos disponibles en torno al **desastre de Los Bronces**: los
+derrames de la mina de Anglo American al estero San Francisco, afluente del río Mapocho, que
+[comenzaron a fines de noviembre de 2026](https://agronomia.uchile.cl/noticias/248759/descargas-de-los-bronces-al-rio-mapocho-implicancias-para-la-agricultura-).
+Busca ser una fuente centralizada para la investigación de la **Fuerza de Trabajo UC y CEDEUS**, y cubre las cuencas de
+los ríos **Mapocho** y **Maipo**.
+
+| Sección | Qué contiene | Tipo |
+| --- | --- | --- |
+| [Calidad del Agua](#calidad-del-agua) | Mediciones en ríos, esteros y canales | Dinámicos: se consultan a diario |
+| [Datos de Cuenca](#datos-de-cuenca) | Subcuencas, cauces, estaciones, canales y agua potable rural | Estáticos: cambian poco |
+| [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
+| [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
 **Última actualización: {ahora():%Y-%m-%d %H:%M} (hora de Chile).** Versión preliminar.
 
@@ -153,12 +163,94 @@ y calidad de agua, descargada todos los días desde fuentes públicas con GitHub
 > de la DGA son preliminares. Una muestra de río no indica si el agua de la llave es potable: para eso, consulte al
 > [Ministerio de Salud](https://www.minsal.cl) y a la [SISS](https://www.siss.gob.cl).
 
-## Mapa
+## Calidad del Agua
+
+_Datos dinámicos._
+
+### Visor ciudadano de calidad de aguas
+
+El [visor ciudadano](https://snia.mop.gob.cl/calidad-de-las-aguas/) es un mapa público alojado en el sitio del Ministerio de
+Obras Públicas (MOP). Cada punto es un lugar donde se toman muestras de agua: un río, un pozo, una laguna u otra obra. Al
+elegir un punto se ve cómo han cambiado sus mediciones en el tiempo.
+
+**¿De dónde salen los datos?** De muestras informadas por cinco organismos y reunidas en dos planillas Excel sobre Los
+Bronces, que el visor declara como su origen. No es una medición en tiempo real. Revisado el 30 de diciembre de 2026:
+
+| Quién informa | Estaciones |
+| --- | --- |
+| Dirección General de Aguas (DGA) | 201 |
+| Aguas Andinas | 10 |
+| Anglo American | 7 |
+| Superintendencia de Servicios Sanitarios (SISS) | 6 |
+| Lo Barnechea | 3 |
+
+En total son 151.222 mediciones de 97 parámetros (pH, metales, sales y nutrientes, entre otros) en 227 estaciones, tomadas
+entre mayo de 1966 y el 22 de diciembre de 2026. Es decir, incluye muchos datos anteriores al derrame, que sirven para
+comparar.
+
+**¿Cómo leerlo?** El visor muestra los valores tal como fueron informados y no dice si el agua es «buena» o «mala», porque
+sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa que el laboratorio informó un valor menor a 0,02.
+
+### Respaldo en este repositorio
+
+Una [GitHub Action](.github/workflows/diario.yml) (una tarea automática) consulta las fuentes todos los días y guarda una
+copia aquí. Así queda un respaldo con historial, aunque la página original cambie o deje de funcionar.
+
+- **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
+  en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
+- **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
+  de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
+- **Aún sin respaldo:** el visor ciudadano. Por ahora hay que consultarlo en su página.
+
+### Últimas muestras de laboratorio
+
+{_laboratorio()}
+
+Se muestran las {MAX_MUESTRAS} más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
+detección. La serie completa, con todos los parámetros, está en
+[`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
+
+### Últimas lecturas en línea
+
+{_linea()}
+
+Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día.
+
+## Datos de Cuenca
+
+_Datos estáticos: cambian poco._
 
 {mapa.bloque()}
 
 Haga clic en un punto para ver la última medición de laboratorio de cada parámetro y su fecha. Las muestras no son
 simultáneas, y las que el informe entrega sin código de estación no aparecen en el mapa.
+
+El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las
+subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demás.
+
+### Estaciones de monitoreo de la DGA
+
+{_estaciones()}
+
+GitHub muestra los archivos `.geojson` como mapa: abra las
+[estaciones](datos/geo/estaciones_dga.geojson), las [subcuencas](datos/geo/subcuencas.geojson), los
+[canales de riego](datos/geo/canales_riego.geojson) o el [agua potable rural](datos/geo/agua_potable_rural.geojson).
+
+## Datos Agronómicos
+
+_Por agregar: el repositorio aún no incluye datos del último censo agropecuario._
+
+## Datos de Suelo
+
+_Datos estáticos de CIREN: describen el suelo en la fecha de cada estudio, no su estado actual ni los efectos del derrame._
+
+El [Estudio Agrológico](datos/suelo/estudio_agrologico_ciren.csv) entrega serie, profundidad, pendiente y clase de uso.
+La erosión proviene de un mapa recortado a la cuenca:
+
+{_erosion()}
+
+También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_actual.geojson) y
+[potencial](datos/suelo/riesgo_erosion_potencial.geojson).
 
 ## Estado de las fuentes
 
@@ -167,36 +259,6 @@ simultáneas, y las que el informe entrega sin código de estación no aparecen 
 Si una fuente falla, se conservan los últimos datos descargados. Las fuentes estáticas (📌) cambian rara vez y se
 vuelven a descargar cada 30 días.
 
-## Calidad de agua: últimas lecturas en línea
-
-{_linea()}
-
-Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día.
-
-## Calidad de agua: últimas muestras de laboratorio
-
-{_laboratorio()}
-
-Se muestran las {MAX_MUESTRAS} más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
-detección. La serie completa, con todos los parámetros, está en
-[`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-
-## Estaciones de monitoreo de la DGA
-
-{_estaciones()}
-
-GitHub muestra los archivos `.geojson` como mapa: abra las
-[estaciones](datos/geo/estaciones_dga.geojson) o las [subcuencas](datos/geo/subcuencas.geojson).
-
-## Suelos y erosión
-
-{_erosion()}
-
-Mapa de CIREN recortado a la cuenca. Es información estática: describe el estado del suelo en la fecha del estudio, no el
-actual. También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_actual.geojson) y
-[potencial](datos/suelo/riesgo_erosion_potencial.geojson), y el
-[Estudio Agrológico de CIREN](datos/suelo/estudio_agrologico_ciren.csv) (serie, profundidad, pendiente y clase de uso).
-
 ## Qué publican los organismos en datos.gob.cl
 
 {_catalogo()}
@@ -204,9 +266,6 @@ actual. También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_ero
 ## Archivos
 
 {_archivos()}
-
-El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las
-subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demás.
 
 ## Uso
 
