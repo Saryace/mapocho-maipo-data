@@ -4,7 +4,7 @@
 Datos abiertos de las cuencas de los ríos **Mapocho** y **Maipo** (Chile): información geoespacial, suelos
 y calidad de agua, descargada todos los días desde fuentes públicas con GitHub Actions.
 
-**Última actualización: 2026-12-29 15:09 (hora de Chile).** Versión preliminar.
+**Última actualización: 2026-12-30 14:53 (hora de Chile).** Versión preliminar.
 
 > [!IMPORTANT]
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
@@ -26,14 +26,14 @@ simultáneas, y las que el informe entrega sin código de estación no aparecen 
 | --- | --- | --- | --- | --- |
 | Cuenca y subcuencas | DGA, Mapoteca Digital | 📌 estática | 2026-12-27 20:35 | 5 subcuencas |
 | Red hídrica | MOP | 📌 estática | 2026-12-27 20:35 | 588 tramos de cauce |
-| Red hidrométrica | DGA | ✅ al día | 2026-12-29 15:08 | 519 estaciones (385 vigentes) |
+| Red hidrométrica | DGA | ✅ al día | 2026-12-30 14:45 | 519 estaciones (385 vigentes) |
 | Canales de riego | MINAGRI (CNR), vía MOP | 📌 estática | 2026-12-27 20:35 | 1037 canales |
-| Agua potable rural | MOP (DOH/SSR) | ✅ al día | 2026-12-29 15:08 | 123 sistemas |
+| Agua potable rural | MOP (DOH/SSR) | ✅ al día | 2026-12-30 14:45 | 123 sistemas |
 | Índice de Calidad de Aguas | DGA, Mapoteca Digital | 📌 estática | 2026-12-27 20:36 | 100 puntos (2014–2017) |
 | Erosión de suelos | CIREN (MINAGRI) | 📌 estática | 2026-12-27 20:50 | 3 mapas |
-| Laboratorio Ambiental | DGA | ✅ al día | 2026-12-29 15:08 | 38 informes, 3617 resultados, última muestra 2026-12-22 |
+| Laboratorio Ambiental | DGA | ✅ al día | 2026-12-30 14:45 | 41 informes, 4025 resultados, última muestra 2026-12-22 |
 | Sistema Hidrométrico en Línea | DGA, datos preliminares | ⚠️ falló | nunca | – |
-| Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-29 15:09 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 3 (conjuntos) |
+| Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-30 14:53 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 4 (conjuntos) |
 
 Si una fuente falla, se conservan los últimos datos descargados. Las fuentes estáticas (📌) cambian rara vez y se
 vuelven a descargar cada 30 días.
@@ -48,21 +48,21 @@ Una fecha entre paréntesis indica que esa variable no se ha actualizado desde e
 
 | Fecha | Lugar | pH | CE (µS/cm) | SO₄²⁻ (mg/L) | Cu total (mg/L) | Mn total (mg/L) | Fe total (mg/L) | As total (mg/L) | Informe |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-22 15:47 | RIO MAIPO EN NALTAHUA | 8,17 | 962,0 | * | 0,020 | 0,339 | 6,700 | * | 440/26 |
+| 2026-12-22 15:09 | MP-2.1 Mapocho en las Hualtatas | 7,60 | 283,7 | * | 1,320 | 1,010 | 0,954 | * | 439/26 |
+| 2026-12-22 14:28 | MP-1 Mapocho en Los Almendros | 7,10 | 315,7 | * | 1,990 | 1,370 | 0,959 | * | 439/26 |
+| 2026-12-22 14:23 | RIO MAPOCHO EN EL MONTE | 7,85 | 947,0 | * | 0,599 | 0,746 | 4,330 | * | 440/26 |
+| 2026-12-22 13:52 | FRA NSCA OBS | 4,90 | 825,0 | * | 9,510 | 6,610 | 1,460 | * | 439/26 |
+| 2026-12-22 13:17 | RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA | 7,53 | 1081,0 | * | 0,482 | 0,614 | 4,010 | * | 440/26 |
+| 2026-12-22 12:49 | Confluencia/La Disputada | 5,10 | 449,0 | * | 6,890 | 4,150 | 0,612 | * | 439/26 |
 | 2026-12-22 12:20 | P PUENTE(PUENTE LO GALLARDO) | 7,93 | 1061,0 | * | 0,671 | 0,855 | 6,990 | * | 433/26 |
+| 2026-12-22 12:14 | Estero Plomito | 6,40 | 166,4 | * | 0,015 | 0,149 | 0,118 | * | 439/26 |
+| 2026-12-22 11:35 | RIO MAPOCHO DESPUES DE JUNTA E. COLINA | 7,62 | 694,0 | * | 0,519 | 0,649 | 3,850 | * | 440/26 |
 | 2026-12-22 10:55 | P CABIMBAO (ESTACION DGA RIO MAIPO EN CABIMBAO) | 7,92 | 1065,0 | * | 0,643 | 0,864 | 7,760 | * | 433/26 |
 | 2026-12-21 15:10 | MP-2-RIO MAPOCHO EN EL MONTE | 7,64 | 1077,0 | * | 4,580 | 3,840 | 6,360 | * | 431/26 |
 | 2026-12-21 14:19 | MP-2.3-RIO MAPOCHO DESPUES DE JUNTA ZANJON DE LA AGUADA | 7,47 | 1202,0 | * | 2,650 | 1,980 | 3,460 | * | 431/26 |
 | 2026-12-21 12:36 | MP-2.2-RIO MAPOCHO DESPUES DE JUNTA ESTERO COLINA | 6,55 | 815,0 | * | 5,960 | 3,790 | 5,660 | * | 431/26 |
-| 2026-12-20 12:27 | P desemboca (Desembocadura Rio Maipo) | 7,85 | 669,0 | * | 0,067 | 0,438 | 8,080 | * | 430/26 |
-| 2026-12-20 10:12 | P cabimbao (Estación DGA Rio Maipo en Cabimbao) | 7,94 | 995,0 | * | 0,078 | 0,482 | 9,460 | * | 430/26 |
-| 2026-12-19 17:21 | Confluencia / La Disputada (Bidón 5) | 3,70 | 7191,0 | 11122,4 | 452,000 | 214,000 | 22,600 | ** | 429/26 |
-| 2026-12-19 16:31 | Estero Plomito (Bidón 4) | 6,40 | 154,3 | 57,0 | 0,026 | 0,147 | 0,113 | < 0,001 | 429/26 |
-| 2026-12-19 15:29 | FRA NSCA OBS (Bidón 3) | 4,10 | 5423,0 | 7706,1 | 279,000 | 145,000 | 13,600 | 0,019 | 429/26 |
-| 2026-12-19 14:50 | MP-1 Mapocho en Los Almendros (Bidón 2) | 4,60 | 1664,0 | 1489,2 | 61,800 | 32,400 | 3,800 | 0,006 | 429/26 |
-| 2026-12-19 14:11 | MP-2.1 Mapocho en Las Hualtatas (Bidón 1) | 4,60 | 1494,0 | 1281,2 | 49,400 | 22,300 | 3,780 | 0,006 | 429/26 |
-| 2026-12-18 12:33 | MP-2 El Monte | 7,92 | 901,0 | 188,7 | 0,239 | 0,427 | 2,760 | 0,007 | 428/26 |
-| 2026-12-18 11:55 | MP-2.3 Despues de junta Zanjón de la Aguada | 7,69 | 1024,0 | 173,1 | 0,223 | 0,436 | 2,940 | 0,007 | 428/26 |
-| 2026-12-18 10:56 | MP-2.2 Despues de Junta Estero Colina | 7,67 | 561,0 | 130,7 | 0,244 | 0,478 | 2,800 | 0,007 | 428/26 |
+| 2026-12-21 10:09 | MA-06 | 7,10 | 1069,0 | * | 0,863 | 1,340 | 9,610 | * | 432/26 |
 
 Se muestran las 15 más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
 detección. La serie completa, con todos los parámetros, está en
@@ -109,7 +109,7 @@ actual. También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_ero
 | DGA/MOP | 7 | [Derechos de aprovechamiento de aguas a nivel nacional registrados en DGA 2025](https://datos.gob.cl/dataset/https-dga-mop-gob-cl-derechos-de-agua-derechos-registrados) (2025-06-06)<br>[Listado de Sistemas de Agua Potable Rural en Chile](https://datos.gob.cl/dataset/listado-de-sistemas-de-agua-potable-rural-en-chile) (2021-08-18)<br>[Mapoteca Dirección General de Aguas](https://datos.gob.cl/dataset/https-dga-mop-gob-cl-mapoteca-digital) (2021-06-18) | [`dga_mop.csv`](datos/catalogo/dga_mop.csv) |
 | MINSAL | 0 | Sin conjuntos sobre agua | [`minsal.csv`](datos/catalogo/minsal.csv) |
 | MINAGRI | 3 | [Agrodata CNR](https://datos.gob.cl/dataset/agrodata-cnr) (2026-12-03)<br>[Canales de riego](https://datos.gob.cl/dataset/28006) (2013-11-27)<br>[Canales de riego](https://datos.gob.cl/dataset/28005) (2013-11-27) | [`minagri.csv`](datos/catalogo/minagri.csv) |
-| MMA | 3 | [Generación de lodos de PTAS](https://datos.gob.cl/dataset/generacion-de-lodos-de-plantas-de-tratamiento-de-aguas-servidas) (2026-10-14)<br>[Emisiones al agua](https://datos.gob.cl/dataset/emisiones-al-agua) (2026-05-05)<br>[Transferencia de riles al alcantarillado](https://datos.gob.cl/dataset/transferencia-de-riles-al-alcantarillado) (2021-12-31) | [`mma.csv`](datos/catalogo/mma.csv) |
+| MMA | 4 | [Calidad de las Aguas de la Cuenca del Río Maipo](https://datos.gob.cl/dataset/calidad-de-aguas-de-la-cuenca-del-rio-maipo) (2026-12-30)<br>[Generación de lodos de PTAS](https://datos.gob.cl/dataset/generacion-de-lodos-de-plantas-de-tratamiento-de-aguas-servidas) (2026-10-14)<br>[Emisiones al agua](https://datos.gob.cl/dataset/emisiones-al-agua) (2026-05-05) | [`mma.csv`](datos/catalogo/mma.csv) |
 
 ## Archivos
 

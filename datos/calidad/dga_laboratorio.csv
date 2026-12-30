@@ -3423,6 +3423,45 @@ informe,fecha_emision,fecha,hora,codigo_bna,lugar,clave,parametro,resultado,cali
 430/26,2026-12-28,2026-12-20,12:27,,P desemboca (Desembocadura Rio Maipo),od-sat,Oxígeno disuelto (% Sat),"149,1",,149.1,% Sat
 430/26,2026-12-28,2026-12-20,12:27,,P desemboca (Desembocadura Rio Maipo),ph,pH,"7,85",,7.85,a 25 °C
 430/26,2026-12-28,2026-12-20,12:27,,P desemboca (Desembocadura Rio Maipo),temperatura,Temperatura,"17,70",,17.7,°C
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Al,Aluminio (Al),"11,100",,11.1,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Al-d,Aluminio disuelto,"0,055",,0.055,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,As,Arsénico (As),*,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Ca+2,Calcio (Ca²⁺),"150,00",,150.0,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Co,Cobalto (Co),"0,014",,0.014,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cu,Cobre (Cu),"0,863",,0.863,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Cu-d,Cobre disuelto,"0,033",,0.033,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Fe,Hierro (Fe),"9,610",,9.61,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,K+,Potasio (K⁺),"4,59",,4.59,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Mg+2,Magnesio (Mg²⁺),"24,50",,24.5,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Mn,Manganeso (Mn),"1,340",,1.34,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Mn-d,Manganeso disuelto,"0,835",,0.835,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Na+,Sodio (Na⁺),"27,50",,27.5,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Ni,Níquel (Ni),"0,013",,0.013,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Pb,Plomo (Pb),"0,009",,0.009,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Se,Selenio (Se),*,sin_dato,,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Zn,Zinc (Zn),"0,218",,0.218,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,Zn-d,Zinc disuelto,"0,019",,0.019,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,alcalinidad,Alcalinidad total,"109,0",,109.0,
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,conductividad,Conductividad,"1069,0",,1069.0,µS/cm a 25 °C
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,od,Oxígeno disuelto (mg/L),"8,24",,8.24,mg/L
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,od-sat,Oxígeno disuelto (% Sat),"85,5",,85.5,% Sat
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,ph,pH,"7,10",,7.1,a 25 °C
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,temperatura,Temperatura,"17,04",,17.04,°C
+432/26,2026-12-28,2026-12-21,10:09,,MA-06,turbiedad,Turbiedad,"365,0",,365.0,NTU
 431/26,2026-12-28,2026-12-21,12:36,,MP-2.2-RIO MAPOCHO DESPUES DE JUNTA ESTERO COLINA,Al,Aluminio (Al),"13,600",,13.6,mg/L
 431/26,2026-12-28,2026-12-21,12:36,,MP-2.2-RIO MAPOCHO DESPUES DE JUNTA ESTERO COLINA,Al-d,Aluminio disuelto,"< 0,030",<,0.03,mg/L
 431/26,2026-12-28,2026-12-21,12:36,,MP-2.2-RIO MAPOCHO DESPUES DE JUNTA ESTERO COLINA,As,Arsénico (As),*,sin_dato,,mg/L
@@ -3578,6 +3617,88 @@ informe,fecha_emision,fecha,hora,codigo_bna,lugar,clave,parametro,resultado,cali
 433/26,2026-12-28,2026-12-22,10:55,,P CABIMBAO (ESTACION DGA RIO MAIPO EN CABIMBAO),od-sat,Oxígeno disuelto (% Sat),"147,0",,147.0,% Sat
 433/26,2026-12-28,2026-12-22,10:55,,P CABIMBAO (ESTACION DGA RIO MAIPO EN CABIMBAO),ph,pH,"7,92",,7.92,a 25 °C
 433/26,2026-12-28,2026-12-22,10:55,,P CABIMBAO (ESTACION DGA RIO MAIPO EN CABIMBAO),temperatura,Temperatura,"17,30",,17.3,°C
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Al,Aluminio (Al),"4,470",,4.47,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Al-d,Aluminio disuelto,"0,131",,0.131,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,As,Arsénico (As),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Ca+2,Calcio (Ca²⁺),"86,30",,86.3,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Co,Cobalto (Co),"0,009",,0.009,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cu,Cobre (Cu),"0,519",,0.519,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Cu-d,Cobre disuelto,"0,032",,0.032,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Fe,Hierro (Fe),"3,850",,3.85,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Fe-d,Hierro disuelto,"0,031",,0.031,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,K+,Potasio (K⁺),"2,50",,2.5,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Mg+2,Magnesio (Mg²⁺),"12,90",,12.9,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Mn,Manganeso (Mn),"0,649",,0.649,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Mn-d,Manganeso disuelto,"0,495",,0.495,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Na+,Sodio (Na⁺),"18,90",,18.9,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Ni,Níquel (Ni),"0,007",,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Se,Selenio (Se),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Zn,Zinc (Zn),"0,106",,0.106,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,Zn-d,Zinc disuelto,"0,016",,0.016,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,alcalinidad,Alcalinidad total,"81,0",,81.0,
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,conductividad,Conductividad,"694,0",,694.0,µS/cm a 25 °C
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,od,Oxígeno disuelto (mg/L),"9,71",,9.71,mg/L
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,od-sat,Oxígeno disuelto (% Sat),"97,7",,97.7,% Sat
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,ph,pH,"7,62",,7.62,a 25 °C
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,temperatura,Temperatura,"13,10",,13.1,°C
+440/26,2026-12-28,2026-12-22,11:35,,RIO MAPOCHO DESPUES DE JUNTA E. COLINA,turbiedad,Turbiedad,"122,9",,122.9,NTU
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Al,Aluminio (Al),"0,211",,0.211,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Al-d,Aluminio disuelto,"0,047",,0.047,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,As,Arsénico (As),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Ca+2,Calcio (Ca²⁺),"17,50",,17.5,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Co,Cobalto (Co),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cu,Cobre (Cu),"0,015",,0.015,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Cu-d,Cobre disuelto,"0,009",,0.009,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Fe,Hierro (Fe),"0,118",,0.118,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,K+,Potasio (K⁺),"1,07",,1.07,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Mg+2,Magnesio (Mg²⁺),"3,74",,3.74,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Mn,Manganeso (Mn),"0,149",,0.149,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Mn-d,Manganeso disuelto,"0,144",,0.144,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Na+,Sodio (Na⁺),"2,78",,2.78,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Ni,Níquel (Ni),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Se,Selenio (Se),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Zn,Zinc (Zn),"0,086",,0.086,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,Zn-d,Zinc disuelto,"0,086",,0.086,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,alcalinidad,Alcalinidad total,"0,0",,0.0,
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,conductividad,Conductividad,"166,4",,166.4,µS/cm a 25 °C
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,od,Oxígeno disuelto (mg/L),"9,00",,9.0,mg/L
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,od-sat,Oxígeno disuelto (% Sat),"98,3",,98.3,% Sat
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,ph,pH,"6,40",,6.4,a 25 °C
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,temperatura,Temperatura,"4,80",,4.8,°C
+439/26,2026-12-28,2026-12-22,12:14,,Estero Plomito,turbiedad,Turbiedad,"3,2",,3.2,NTU
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),Al,Aluminio (Al),"7,870",,7.87,mg/L
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),Al-d,Aluminio disuelto,"0,053",,0.053,mg/L
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),As,Arsénico (As),*,sin_dato,,mg/L
@@ -3616,3 +3737,290 @@ informe,fecha_emision,fecha,hora,codigo_bna,lugar,clave,parametro,resultado,cali
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),od-sat,Oxígeno disuelto (% Sat),"145,5",,145.5,% Sat
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),ph,pH,"7,93",,7.93,a 25 °C
 433/26,2026-12-28,2026-12-22,12:20,,P PUENTE(PUENTE LO GALLARDO),temperatura,Temperatura,"18,50",,18.5,°C
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Al,Aluminio (Al),"8,440",,8.44,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Al-d,Aluminio disuelto,"7,140",,7.14,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,As,Arsénico (As),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Ca+2,Calcio (Ca²⁺),"33,20",,33.2,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Co,Cobalto (Co),"0,093",,0.093,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Co-d,Cobalto disuelto,"0,093",,0.093,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cu,Cobre (Cu),"6,890",,6.89,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Cu-d,Cobre disuelto,"6,730",,6.73,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Fe,Hierro (Fe),"0,612",,0.612,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Fe-d,Hierro disuelto,"0,113",,0.113,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,K+,Potasio (K⁺),"1,66",,1.66,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Mg+2,Magnesio (Mg²⁺),"27,30",,27.3,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Mn,Manganeso (Mn),"4,150",,4.15,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Mn-d,Manganeso disuelto,"4,150",,4.15,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Na+,Sodio (Na⁺),"7,65",,7.65,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Ni,Níquel (Ni),"0,051",,0.051,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Ni-d,Níquel disuelto,"0,051",,0.051,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Se,Selenio (Se),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Zn,Zinc (Zn),"1,270",,1.27,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,Zn-d,Zinc disuelto,"1,270",,1.27,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,alcalinidad,Alcalinidad total,"0,0",,0.0,
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,conductividad,Conductividad,"449,0",,449.0,µS/cm a 25 °C
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,od,Oxígeno disuelto (mg/L),"8,90",,8.9,mg/L
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,od-sat,Oxígeno disuelto (% Sat),"98,0",,98.0,% Sat
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,ph,pH,"5,10",,5.1,a 25 °C
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,temperatura,Temperatura,"5,80",,5.8,°C
+439/26,2026-12-28,2026-12-22,12:49,,Confluencia/La Disputada,turbiedad,Turbiedad,"9,0",,9.0,NTU
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Al,Aluminio (Al),"4,560",,4.56,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Al-d,Aluminio disuelto,"0,163",,0.163,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,As,Arsénico (As),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Ca+2,Calcio (Ca²⁺),"107,00",,107.0,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Co,Cobalto (Co),"0,007",,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cu,Cobre (Cu),"0,482",,0.482,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Cu-d,Cobre disuelto,"0,109",,0.109,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Fe,Hierro (Fe),"4,010",,4.01,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Fe-d,Hierro disuelto,"0,096",,0.096,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,K+,Potasio (K⁺),"8,49",,8.49,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Mg+2,Magnesio (Mg²⁺),"15,70",,15.7,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Mn,Manganeso (Mn),"0,614",,0.614,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Mn-d,Manganeso disuelto,"0,408",,0.408,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Na+,Sodio (Na⁺),"33,90",,33.9,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Ni,Níquel (Ni),"0,007",,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Pb,Plomo (Pb),"0,006",,0.006,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Se,Selenio (Se),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Zn,Zinc (Zn),"0,107",,0.107,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,Zn-d,Zinc disuelto,"0,021",,0.021,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,alcalinidad,Alcalinidad total,"154,0",,154.0,
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,conductividad,Conductividad,"1081,0",,1081.0,µS/cm a 25 °C
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,od,Oxígeno disuelto (mg/L),"8,89",,8.89,mg/L
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,od-sat,Oxígeno disuelto (% Sat),"98,7",,98.7,% Sat
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,ph,pH,"7,53",,7.53,a 25 °C
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,temperatura,Temperatura,"17,90",,17.9,°C
+440/26,2026-12-28,2026-12-22,13:17,,RIO MAPOCHO D/JUNTA CON ZANJON DE LA AGUADA,turbiedad,Turbiedad,"138,8",,138.8,NTU
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Al,Aluminio (Al),"10,400",,10.4,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Al-d,Aluminio disuelto,"6,810",,6.81,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,As,Arsénico (As),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Ca+2,Calcio (Ca²⁺),"60,40",,60.4,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cd,Cadmio (Cd),"0,011",,0.011,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cd-d,Cadmio disuelto,"0,011",,0.011,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Co,Cobalto (Co),"0,138",,0.138,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Co-d,Cobalto disuelto,"0,134",,0.134,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cu,Cobre (Cu),"9,510",,9.51,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Cu-d,Cobre disuelto,"9,150",,9.15,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Fe,Hierro (Fe),"1,460",,1.46,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Fe-d,Hierro disuelto,"0,268",,0.268,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,K+,Potasio (K⁺),"2,46",,2.46,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Mg+2,Magnesio (Mg²⁺),"51,30",,51.3,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Mn,Manganeso (Mn),"6,610",,6.61,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Mn-d,Manganeso disuelto,"6,400",,6.4,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Na+,Sodio (Na⁺),"10,70",,10.7,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Ni,Níquel (Ni),"0,086",,0.086,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Ni-d,Níquel disuelto,"0,084",,0.084,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Se,Selenio (Se),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Zn,Zinc (Zn),"2,300",,2.3,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,Zn-d,Zinc disuelto,"2,210",,2.21,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,alcalinidad,Alcalinidad total,"2,0",,2.0,
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,conductividad,Conductividad,"825,0",,825.0,µS/cm a 25 °C
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,od,Oxígeno disuelto (mg/L),"9,20",,9.2,mg/L
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,od-sat,Oxígeno disuelto (% Sat),"99,1",,99.1,% Sat
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,ph,pH,"4,90",,4.9,a 25 °C
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,temperatura,Temperatura,"10,50",,10.5,°C
+439/26,2026-12-28,2026-12-22,13:52,,FRA NSCA OBS,turbiedad,Turbiedad,"22,0",,22.0,NTU
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Al,Aluminio (Al),"5,060",,5.06,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Al-d,Aluminio disuelto,"0,094",,0.094,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,As,Arsénico (As),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Ca+2,Calcio (Ca²⁺),"109,00",,109.0,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Co,Cobalto (Co),"0,009",,0.009,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cu,Cobre (Cu),"0,599",,0.599,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Cu-d,Cobre disuelto,"0,073",,0.073,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Fe,Hierro (Fe),"4,330",,4.33,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Fe-d,Hierro disuelto,"0,035",,0.035,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,K+,Potasio (K⁺),"5,31",,5.31,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Mg+2,Magnesio (Mg²⁺),"16,90",,16.9,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Mn,Manganeso (Mn),"0,746",,0.746,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Mn-d,Manganeso disuelto,"0,542",,0.542,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Na+,Sodio (Na⁺),"27,00",,27.0,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Ni,Níquel (Ni),"0,008",,0.008,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Se,Selenio (Se),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Zn,Zinc (Zn),"0,122",,0.122,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,Zn-d,Zinc disuelto,"0,014",,0.014,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,alcalinidad,Alcalinidad total,"118,0",,118.0,
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,conductividad,Conductividad,"947,0",,947.0,µS/cm a 25 °C
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,od,Oxígeno disuelto (mg/L),"8,70",,8.7,mg/L
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,od-sat,Oxígeno disuelto (% Sat),"97,1",,97.1,% Sat
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,ph,pH,"7,85",,7.85,a 25 °C
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,temperatura,Temperatura,"18,70",,18.7,°C
+440/26,2026-12-28,2026-12-22,14:23,,RIO MAPOCHO EN EL MONTE,turbiedad,Turbiedad,"120,5",,120.5,NTU
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Al,Aluminio (Al),"2,850",,2.85,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Al-d,Aluminio disuelto,"0,053",,0.053,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,As,Arsénico (As),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Ca+2,Calcio (Ca²⁺),"33,40",,33.4,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Co,Cobalto (Co),"0,029",,0.029,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Co-d,Cobalto disuelto,"0,029",,0.029,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cu,Cobre (Cu),"1,990",,1.99,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Cu-d,Cobre disuelto,"0,225",,0.225,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Fe,Hierro (Fe),"0,959",,0.959,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,K+,Potasio (K⁺),"0,92",,0.92,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Mg+2,Magnesio (Mg²⁺),"11,40",,11.4,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Mn,Manganeso (Mn),"1,370",,1.37,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Mn-d,Manganeso disuelto,"1,350",,1.35,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Na+,Sodio (Na⁺),"4,23",,4.23,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Ni,Níquel (Ni),"0,019",,0.019,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Ni-d,Níquel disuelto,"0,018",,0.018,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Se,Selenio (Se),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Zn,Zinc (Zn),"0,428",,0.428,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,Zn-d,Zinc disuelto,"0,314",,0.314,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,alcalinidad,Alcalinidad total,"54,0",,54.0,
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,conductividad,Conductividad,"315,7",,315.7,µS/cm a 25 °C
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,od,Oxígeno disuelto (mg/L),"9,40",,9.4,mg/L
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,od-sat,Oxígeno disuelto (% Sat),"99,9",,99.9,% Sat
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,ph,pH,"7,10",,7.1,a 25 °C
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,temperatura,Temperatura,"13,10",,13.1,°C
+439/26,2026-12-28,2026-12-22,14:28,,MP-1 Mapocho en Los Almendros,turbiedad,Turbiedad,"23,7",,23.7,NTU
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Al,Aluminio (Al),"2,280",,2.28,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Al-d,Aluminio disuelto,"0,055",,0.055,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,As,Arsénico (As),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Ca+2,Calcio (Ca²⁺),"31,20",,31.2,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Co,Cobalto (Co),"0,020",,0.02,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Co-d,Cobalto disuelto,"0,020",,0.02,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cu,Cobre (Cu),"1,320",,1.32,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Cu-d,Cobre disuelto,"0,132",,0.132,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Fe,Hierro (Fe),"0,954",,0.954,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,K+,Potasio (K⁺),"0,84",,0.84,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Mg+2,Magnesio (Mg²⁺),"9,50",,9.5,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Mn,Manganeso (Mn),"1,010",,1.01,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Mn-d,Manganeso disuelto,"0,978",,0.978,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Na+,Sodio (Na⁺),"3,85",,3.85,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Ni,Níquel (Ni),"0,014",,0.014,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Ni-d,Níquel disuelto,"0,013",,0.013,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Se,Selenio (Se),*,sin_dato,,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Zn,Zinc (Zn),"0,290",,0.29,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,Zn-d,Zinc disuelto,"0,190",,0.19,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,alcalinidad,Alcalinidad total,"50,0",,50.0,
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,conductividad,Conductividad,"283,7",,283.7,µS/cm a 25 °C
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,od,Oxígeno disuelto (mg/L),"9,30",,9.3,mg/L
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,od-sat,Oxígeno disuelto (% Sat),"99,7",,99.7,% Sat
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,ph,pH,"7,60",,7.6,a 25 °C
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,temperatura,Temperatura,"14,40",,14.4,°C
+439/26,2026-12-28,2026-12-22,15:09,,MP-2.1 Mapocho en las Hualtatas,turbiedad,Turbiedad,"22,7",,22.7,NTU
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Al,Aluminio (Al),"6,660",,6.66,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Al-d,Aluminio disuelto,"0,061",,0.061,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,As,Arsénico (As),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,As-d,Arsénico disuelto,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,As-d~sm-3120b,Arsénico disuelto · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,As~sm-3120b,Arsénico (As) · SM 3120B,*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Ca+2,Calcio (Ca²⁺),"139,00",,139.0,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cd,Cadmio (Cd),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cd-d,Cadmio disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cl-,Cloruro (Cl⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Co,Cobalto (Co),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Co-d,Cobalto disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cr,Cromo (Cr),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cr-d,Cromo disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cu,Cobre (Cu),"0,020",,0.02,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Cu-d,Cobre disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Fe,Hierro (Fe),"6,700",,6.7,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Fe-d,Hierro disuelto,"< 0,030",<,0.03,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Hg,Mercurio (Hg),**,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,K+,Potasio (K⁺),"3,36",,3.36,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Mg+2,Magnesio (Mg²⁺),"15,60",,15.6,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Mn,Manganeso (Mn),"0,339",,0.339,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Mn-d,Manganeso disuelto,"0,047",,0.047,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Mo,Molibdeno (Mo),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Mo-d,Molibdeno disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Na+,Sodio (Na⁺),"27,70",,27.7,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Ni,Níquel (Ni),"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Ni-d,Níquel disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Pb,Plomo (Pb),"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Pb-d,Plomo disuelto,"< 0,006",<,0.006,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,SO4-2,Sulfato (SO₄²⁻),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Se,Selenio (Se),*,sin_dato,,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Zn,Zinc (Zn),"0,030",,0.03,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,Zn-d,Zinc disuelto,"< 0,007",<,0.007,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,alcalinidad,Alcalinidad total,"115,0",,115.0,
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,conductividad,Conductividad,"962,0",,962.0,µS/cm a 25 °C
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,od,Oxígeno disuelto (mg/L),"9,16",,9.16,mg/L
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,od-sat,Oxígeno disuelto (% Sat),"99,2",,99.2,% Sat
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,ph,pH,"8,17",,8.17,a 25 °C
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,temperatura,Temperatura,"17,20",,17.2,°C
+440/26,2026-12-28,2026-12-22,15:47,,RIO MAIPO EN NALTAHUA,turbiedad,Turbiedad,"188,9",,188.9,NTU
