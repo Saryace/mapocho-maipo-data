@@ -9,7 +9,7 @@ from shapely.geometry import box, shape
 
 from mapocho_maipo import __main__ as principal
 from mapocho_maipo import arcgis, comun, importar_suelos, mapa, recorte
-from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea
+from mapocho_maipo.fuentes import datos_gob, dga_laboratorio, dga_linea, dga_visor
 
 
 class Resultados(unittest.TestCase):
@@ -34,6 +34,35 @@ class Resultados(unittest.TestCase):
         b, a = dga_laboratorio.convertir(catalogo)
         self.assertEqual((a["fecha"], a["hora"], a["lugar"], a["valor"]), ("2026-01-28", "09:20", "A", 5.55))
         self.assertEqual((b["codigo_bna"], b["calificador"], b["valor"]), ("", "<", 0.007))
+
+
+class Visor(unittest.TestCase):
+    META = {"source": "a.xlsx + b.xlsx", "totals": {"rows": 3}, "origins": [{"label": "DGA", "n": 1}],
+            "params": [{"i": 7, "label": "Cobre Total", "unit": "mg/L"}],
+            "stations": [{"id": "1", "n": "A", "o": "DGA", "b": "Otro", "loc": False, "r": 3, "f": -1314, "l": 20809}]}
+    HISTORIA = {"id": "1", "p": [{"k": 7, "r": [[20809.5, 1.5, 0], [-1314, 0.02, 1], [20775.4174, None, 0, "s/i"]]}]}
+
+    def actualizar(self, meta, carpeta):
+        rutas = {n: Path(carpeta) / n for n in ("MEDICIONES", "ESTACIONES", "ORIGEN")}
+        with mock.patch.multiple(dga_visor, **rutas), mock.patch.object(
+                dga_visor, "descargar_json", lambda url: meta if url.endswith("meta.json") else self.HISTORIA):
+            dga_visor.actualizar()
+        return rutas
+
+    def test_respalda(self):
+        with tempfile.TemporaryDirectory() as d:
+            rutas = self.actualizar(self.META, d)
+            filas = [(f["fecha"], f["hora"], f["calificador"], f["valor"], f["texto"])
+                     for f in comun.leer_csv(rutas["MEDICIONES"])]
+            self.assertEqual(filas, [("1966-05-28", "", "<", "0.02", ""), ("2026-11-18", "10:01", "sin_dato", "", "s/i"),
+                                     ("2026-12-22", "12:00", "", "1.5", "")])
+            self.assertEqual(json.loads(rutas["ORIGEN"].read_text())["planillas"], ["a.xlsx", "b.xlsx"])
+
+    def test_descarga_incompleta_no_reemplaza(self):
+        with tempfile.TemporaryDirectory() as d:
+            with self.assertRaises(comun.ErrorFuente):
+                self.actualizar(self.META | {"totals": {"rows": 4}}, d)
+            self.assertEqual(list(Path(d).iterdir()), [])
 
 
 class ArcGIS(unittest.TestCase):

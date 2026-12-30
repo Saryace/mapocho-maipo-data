@@ -8,7 +8,7 @@ from datetime import datetime, timedelta
 
 from . import readme
 from .comun import DATOS, ahora, escribir_si_cambia
-from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, geo
+from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, dga_visor, geo
 
 FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "cuencas": geo.cuencas,
@@ -19,6 +19,7 @@ FUENTES = {  # el orden importa: varias capas se recortan con la cuenca
     "indice_calidad": geo.indice_calidad,
     "erosion": ciren_erosion.actualizar,
     "dga_laboratorio": dga_laboratorio.actualizar,
+    "dga_visor": dga_visor.actualizar,
     "dga_en_linea": dga_linea.actualizar,
     "datos_gob_cl": datos_gob.actualizar,
 }

@@ -14,6 +14,7 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
 | `indice_calidad` | DGA | Mapoteca Digital, Índice de Calidad de Aguas | Aguas subterráneas en APR, 2014–2017. Es histórica |
 | `erosion` | CIREN (MINAGRI) | ArcGIS [`IDEMINAGRI/EROSION`](https://esri.ciren.cl/server/rest/services/IDEMINAGRI/EROSION/MapServer) | Tres mapas: erosión actual, riesgo actual y riesgo potencial, para Valparaíso, la RM y O'Higgins |
 | `dga_laboratorio` | DGA | [Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/), catálogo JSON | Informes de ensayo de 2026, incluida la red de la norma secundaria del Maipo |
+| `dga_visor` | MOP | [Visor ciudadano](https://snia.mop.gob.cl/calidad-de-las-aguas/), un JSON por estación | Copia completa diaria. Las planillas Excel de origen no están publicadas; sus nombres quedan en `visor_origen.json` |
 | `dga_en_linea` | DGA | [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) | Datos preliminares. Se lee el formulario público, porque no hay API |
 | `datos_gob_cl` | Varios | [API de datos.gob.cl](https://datos.gob.cl) | Solo el catálogo: qué hay, dónde y cuándo se modificó. Un CSV por organismo en `datos/catalogo/` |
 
@@ -64,6 +65,7 @@ Se descartó la capa `DGA/ALERTAS` del MOP: entrega valor 0 en todas las estacio
 
 - **Límite de detección.** En `dga_laboratorio.csv`, `calificador` = `<` indica que `valor` es el límite de detección,
   no una concentración medida. `sin_dato` corresponde a resultados como «Sin lectura» o `**`.
+- **Visor y laboratorio.** `visor_mediciones.csv` y `dga_laboratorio.csv` pueden repetir muestras: no los sume sin revisar.
 - **Total y disuelto.** Las claves con `-d` son la fracción disuelta (`Mn-d`); sin sufijo, la total (`Mn`).
 - **Muestras repetidas.** Algunas muestras figuran en más de un informe (por ejemplo, 412/26 y 412-A/26). Se conservan
   todas las filas; revise la columna `informe` antes de promediar.
