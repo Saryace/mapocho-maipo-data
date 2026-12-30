@@ -15,7 +15,7 @@ Revisión inicial: 27 de diciembre de 2026. El estado diario de cada fuente est�
 | `erosion` | CIREN (MINAGRI) | ArcGIS [`IDEMINAGRI/EROSION`](https://esri.ciren.cl/server/rest/services/IDEMINAGRI/EROSION/MapServer) | Tres mapas: erosión actual, riesgo actual y riesgo potencial, para Valparaíso, la RM y O'Higgins |
 | `dga_laboratorio` | DGA | [Laboratorio Ambiental](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/), catálogo JSON | Informes de ensayo de 2026, incluida la red de la norma secundaria del Maipo |
 | `dga_visor` | MOP | [Visor ciudadano](https://snia.mop.gob.cl/calidad-de-las-aguas/), un JSON por estación | Copia completa diaria. Las planillas Excel de origen no están publicadas; sus nombres quedan en `visor_origen.json` |
-| `dga_en_linea` | DGA | [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) | Datos preliminares. Se lee el formulario público, porque no hay API |
+| `dga_en_linea` | DGA | [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) | Datos preliminares. Se lee el formulario público, porque no hay API: si cambia, hay que ajustar el código. Cada 6 horas se piden los últimos 10 días (60 la primera vez) de cuatro estaciones; para agregar otra, sume su código BNA en `ESTACIONES`, en `dga_linea.py` |
 | `datos_gob_cl` | Varios | [API de datos.gob.cl](https://datos.gob.cl) | Solo el catálogo: qué hay, dónde y cuándo se modificó. Un CSV por organismo en `datos/catalogo/` |
 
 Las fuentes `cuencas`, `red_hidrica`, `canales_riego`, `indice_calidad` y `erosion` son estáticas: se renuevan cada 30 días.

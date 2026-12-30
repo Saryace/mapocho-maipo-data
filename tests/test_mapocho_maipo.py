@@ -137,6 +137,26 @@ class EnLinea(unittest.TestCase):
         self.assertEqual((registros[0]["fecha_hora"], registros[0]["ph"], registros[0]["caudal_m3s"]),
                          ("2026-12-26T10:44", "7.1", ""))
 
+    def test_encabezado_real(self):
+        """Encabezados copiados del sitio el 30-12-2026: traen el nombre del río antes de la variable."""
+        casos = {
+            "RIO MAPOCHO Temp.del Agua (ºC)": "temperatura_agua_c", "RIO MAPOCHO Caudal (m3/seg)": "caudal_m3s",
+            "PC RIO MAPOC Caudal (m3/seg)": "caudal_m3s", "RIO MAPOCHO PH (ph)": "ph",
+            "RIO MAIPO EN Conductividad especif.25° (us/cm)": "conductividad_us_cm",
+            "RIO MAPOCHO Turbiedad (NTU)": "turbiedad_ntu", "Nro.": None, "Fecha-Hora de Medicion": None,
+            "Temp.del Aire (ºC)": None, "Temp. Sonda (ºC)": None, "Q Pronost - 3ra Ecuación (m3/seg)": None,
+        }
+        self.assertEqual({r: dga_linea.variable(r) for r in casos}, casos)
+        filas = [["1", "28/12/2026 00:14", "14.700", "11.774", "204.000", "7.580", "426.000"]]
+        encabezado = ["Nro.", "Fecha-Hora de Medicion", "RIO MAPOCHO Temp.del Agua (ºC)", "RIO MAPOCHO Caudal (m3/seg)",
+                      "RIO MAPOCHO Conductividad especif.25° (us/cm)", "RIO MAPOCHO PH (ph)", "RIO MAPOCHO Turbiedad (NTU)"]
+        self.assertEqual(dga_linea.normalizar("05722002-3", encabezado, filas), [{
+            "codigo_bna": "05722002-3", "fecha_hora": "2026-12-28T00:14", "caudal_m3s": "11.774",
+            "conductividad_us_cm": "204.000", "ph": "7.580", "turbiedad_ntu": "426.000", "temperatura_agua_c": "14.700"}])
+
+    def test_decodifica(self):
+        self.assertEqual([dga_linea.decodificar("ºC".encode(c)) for c in ("utf-8", "latin-1")], ["ºC", "ºC"])
+
     def test_formulario(self):
         ocultos, casillas = dga_linea.leer_formulario(
             '<form name="frm_param_estac"><input type="hidden" name="UserID" value="nobody">'

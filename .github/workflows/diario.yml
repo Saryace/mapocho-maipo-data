@@ -2,7 +2,8 @@ name: Actualización diaria
 
 on:
   schedule:
-    - cron: "17 10 * * *" # 07:17 en Chile en verano, 06:17 en invierno
+    - cron: "17 10 * * *" # todas las fuentes: 07:17 en Chile en verano, 06:17 en invierno
+    - cron: "17 4,16,22 * * *" # solo lecturas en línea, para completar una consulta cada 6 horas
   workflow_dispatch:
 
 permissions:
@@ -25,7 +26,7 @@ jobs:
       - name: Descargar fuentes y regenerar README
         id: descarga
         continue-on-error: true
-        run: python -m mapocho_maipo
+        run: python -m mapocho_maipo ${{ github.event.schedule == '17 4,16,22 * * *' && 'dga_en_linea' || '' }}
       - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"

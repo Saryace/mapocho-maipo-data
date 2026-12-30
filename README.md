@@ -14,7 +14,7 @@ los ríos **Mapocho** y **Maipo**.
 | [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
 | [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
-**Última actualización: 2026-12-30 18:26 (hora de Chile).** Versión preliminar.
+**Última actualización: 2026-12-30 18:54 (hora de Chile).** Versión preliminar.
 
 > [!IMPORTANT]
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
@@ -65,8 +65,45 @@ copia aquí. Así queda un respaldo con historial, aunque la página original ca
   y sus estaciones, en [`visor_estaciones.csv`](datos/calidad/visor_estaciones.csv).
 - **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
   en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-- **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
-  de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
+- **Con respaldo cada 6 horas:** las lecturas de cuatro estaciones del
+  [Sistema Hidrométrico en Línea](#sistema-hidrométrico-en-línea) de la DGA, en
+  [`dga_en_linea/`](datos/calidad/dga_en_linea/).
+
+Si una fuente no responde, se indica en [Estado de las fuentes](#estado-de-las-fuentes).
+
+### Sistema Hidrométrico en Línea
+
+El [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) de la DGA publica lo que
+miden los sensores instalados en los ríos, con una lectura cada 30 minutos aproximadamente. A diferencia del visor y del
+laboratorio, aquí no hay muestras de agua analizadas ni metales: son mediciones automáticas de caudal, pH, conductividad
+eléctrica (CE), turbiedad y temperatura. Sirven para ver cambios rápidos en el río.
+
+**Última lectura de cada estación**
+
+| Estación | Última lectura | Caudal (m³/s) | pH | CE (µS/cm) | Turbiedad (NTU) | Temp. agua (°C) |
+| --- | --- | --- | --- | --- | --- | --- |
+| Río Mapocho en Los Almendros (05722002-3) | 2026-12-30 18:44 | 11,774 | 7,620 | 232,500 | 332,900 | 17,300 |
+| Río Mapocho en Rinconada de Maipú (05737029-7) | 2026-12-30 18:00 | 33,055 | – | – | – | – |
+| Río Maipo en El Manzano (05710001-K) | 2026-12-30 17:56 | 235,902 | 8,170 | 825,800 | 527,200 | 13,500 |
+| Río Maipo en Cabimbao (05748001-7) | 2026-12-30 18:49 | 239,368 | – | – | – | 19,300 |
+
+Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día. «–» indica que la estación no entregó
+esa variable.
+
+**Qué hay guardado**
+
+| Estación | Lecturas | Desde | Hasta | Variables con datos |
+| --- | --- | --- | --- | --- |
+| Río Mapocho en Los Almendros | 2.899 | 2026-10-31 | 2026-12-30 | Caudal, pH (desde 2026-12-02), CE (desde 2026-12-02), Turbiedad (desde 2026-12-02), Temp. agua |
+| Río Mapocho en Rinconada de Maipú | 2.852 | 2026-10-31 | 2026-12-30 | Caudal |
+| Río Maipo en El Manzano | 2.907 | 2026-10-31 | 2026-12-30 | Caudal, pH, CE, Turbiedad, Temp. agua |
+| Río Maipo en Cabimbao | 2.908 | 2026-10-31 | 2026-12-30 | Caudal, Temp. agua |
+
+La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_linea/), con un archivo CSV por mes.
+
+> [!WARNING]
+> Son datos preliminares: la DGA puede corregirlos, y un sensor puede fallar o descalibrarse. Cuando la DGA corrige una lectura
+> de los últimos 10 días, la copia de este repositorio se actualiza.
 
 ### Últimas muestras de laboratorio
 
@@ -91,12 +128,6 @@ copia aquí. Así queda un respaldo con historial, aunque la página original ca
 Se muestran las 15 más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
 detección. La serie completa, con todos los parámetros, está en
 [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-
-### Últimas lecturas en línea
-
-_Sin datos todavía._
-
-Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día.
 
 ## Datos de Cuenca
 
@@ -166,7 +197,7 @@ También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_act
 | Erosión de suelos | CIREN (MINAGRI) | 📌 estática | 2026-12-27 20:50 | 3 mapas |
 | Laboratorio Ambiental | DGA | ✅ al día | 2026-12-30 14:45 | 41 informes, 4025 resultados, última muestra 2026-12-22 |
 | Visor ciudadano de calidad de aguas | MOP; informan DGA, SISS y otros | ✅ al día | 2026-12-30 18:25 | 227 estaciones, 151222 mediciones, última muestra 2026-12-22 |
-| Sistema Hidrométrico en Línea | DGA, datos preliminares | ⚠️ falló | nunca | – |
+| Sistema Hidrométrico en Línea | DGA, datos preliminares | ✅ al día | 2026-12-30 18:45 | 4 estaciones, 11566 registros consultados |
 | Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-30 14:53 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 4 (conjuntos) |
 
 Si una fuente falla, se conservan los últimos datos descargados. Las fuentes estáticas (📌) cambian rara vez y se
@@ -203,7 +234,7 @@ vuelven a descargar cada 30 días.
 | [`datos/calidad/visor_mediciones.csv`](datos/calidad/visor_mediciones.csv) | Visor ciudadano: una fila por medición |
 | [`datos/calidad/visor_estaciones.csv`](datos/calidad/visor_estaciones.csv) | Visor ciudadano: estaciones, organismo que informa y coordenadas |
 | [`datos/calidad/visor_origen.json`](datos/calidad/visor_origen.json) | Visor ciudadano: planillas de origen y totales |
-| `datos/calidad/dga_en_linea/` (pendiente) | Lecturas instantáneas, un CSV por mes |
+| [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_linea/) | Lecturas instantáneas, un CSV por mes |
 | [`datos/catalogo/`](datos/catalogo/) | Archivos sobre agua en datos.gob.cl, un CSV por organismo |
 | [`datos/estado.json`](datos/estado.json) | Resultado de la última descarga de cada fuente |
 

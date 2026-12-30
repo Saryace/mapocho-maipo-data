@@ -97,9 +97,32 @@ def _linea() -> str:
             celdas = []
             for v, _ in LINEA:
                 valor, hora = lecturas.get(v, ("", ""))
+                valor = valor.replace(".", ",")
                 celdas.append(f"{valor} ({hora[:10]})" if valor and hora[:10] != reciente[:10] else valor)
             filas.append([f"{nombre} ({codigo})", reciente.replace("T", " "), *celdas])
     return tabla(["Estación", "Última lectura", *(r for _, r in LINEA)], filas)
+
+
+def _variable_desde(lecturas: list[dict], variable: str, rotulo: str) -> str:
+    """Avisa si una variable empieza después que las demás."""
+    primera = min(f["fecha_hora"] for f in lecturas if f[variable])[:10]
+    return rotulo if primera == min(f["fecha_hora"] for f in lecturas)[:10] else f"{rotulo} (desde {primera})"
+
+
+def _linea_cobertura() -> str:
+    lecturas = defaultdict(list)
+    for archivo in sorted(dga_linea.DIRECTORIO.glob("*.csv")):
+        for f in leer_csv(archivo):
+            lecturas[f["codigo_bna"]].append(f)
+    if not lecturas:
+        return "_Sin datos todavía._"
+    filas = []
+    for codigo, nombre in dga_linea.ESTACIONES.items():
+        if propias := lecturas.get(codigo):
+            horas = [f["fecha_hora"] for f in propias]
+            filas.append([nombre, f"{len(propias):,}".replace(",", "."), min(horas)[:10], max(horas)[:10],
+                          ", ".join(_variable_desde(propias, v, r.split(" (")[0]) for v, r in LINEA if any(f[v] for f in propias))])
+    return tabla(["Estación", "Lecturas", "Desde", "Hasta", "Variables con datos"], filas)
 
 
 def _erosion() -> str:
@@ -214,8 +237,35 @@ copia aquí. Así queda un respaldo con historial, aunque la página original ca
   y sus estaciones, en [`visor_estaciones.csv`](datos/calidad/visor_estaciones.csv).
 - **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
   en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-- **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
-  de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
+- **Con respaldo cada 6 horas:** las lecturas de cuatro estaciones del
+  [Sistema Hidrométrico en Línea](#sistema-hidrométrico-en-línea) de la DGA, en
+  [`dga_en_linea/`](datos/calidad/dga_en_linea/).
+
+Si una fuente no responde, se indica en [Estado de las fuentes](#estado-de-las-fuentes).
+
+### Sistema Hidrométrico en Línea
+
+El [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm) de la DGA publica lo que
+miden los sensores instalados en los ríos, con una lectura cada 30 minutos aproximadamente. A diferencia del visor y del
+laboratorio, aquí no hay muestras de agua analizadas ni metales: son mediciones automáticas de caudal, pH, conductividad
+eléctrica (CE), turbiedad y temperatura. Sirven para ver cambios rápidos en el río.
+
+**Última lectura de cada estación**
+
+{_linea()}
+
+Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día. «–» indica que la estación no entregó
+esa variable.
+
+**Qué hay guardado**
+
+{_linea_cobertura()}
+
+La serie completa está en [`datos/calidad/dga_en_linea/`](datos/calidad/dga_en_linea/), con un archivo CSV por mes.
+
+> [!WARNING]
+> Son datos preliminares: la DGA puede corregirlos, y un sensor puede fallar o descalibrarse. Cuando la DGA corrige una lectura
+> de los últimos {dga_linea.DIAS_DIARIOS} días, la copia de este repositorio se actualiza.
 
 ### Últimas muestras de laboratorio
 
@@ -224,12 +274,6 @@ copia aquí. Así queda un respaldo con historial, aunque la página original ca
 Se muestran las {MAX_MUESTRAS} más recientes, tal como figuran en el informe. «<» indica un valor bajo el límite de
 detección. La serie completa, con todos los parámetros, está en
 [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
-
-### Últimas lecturas en línea
-
-{_linea()}
-
-Una fecha entre paréntesis indica que esa variable no se ha actualizado desde ese día.
 
 ## Datos de Cuenca
 

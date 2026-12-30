@@ -6,9 +6,10 @@
   "resumen": "SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 4 (conjuntos)"
  },
  "dga_en_linea": {
-  "ok": false,
-  "intento": "2026-12-30T14:45-03:00",
-  "error": "ErrorFuente: 0 de 4 estaciones; 05722002-3: DGASAT: encabezado no reconocido ['Nro.', 'Fecha-Hora de Medicion', 'RIO MAPOCHO Temp.del Agua (ÂºC)', 'RIO MAPOCHO Caudal (m3/seg)', 'RIO MAPOCHO Conductividad especif.25Â° (us/cm)', 'RIO MAPOCHO PH (ph)', 'RIO MAPOCHO Turbiedad (NTU)']; 05737029-7: DGASA"
+  "ok": true,
+  "intento": "2026-12-30T18:45-03:00",
+  "ultima_ok": "2026-12-30T18:45-03:00",
+  "resumen": "4 estaciones, 11566 registros consultados"
  },
  "dga_laboratorio": {
   "ok": true,
