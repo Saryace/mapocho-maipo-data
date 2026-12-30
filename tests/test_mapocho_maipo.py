@@ -117,15 +117,28 @@ class Suelos(unittest.TestCase):
 
 
 class Mapa(unittest.TestCase):
-    def test_cuenca_muestra_infraestructura_y_no_calidad(self):
-        texto = mapa.cuenca()
-        self.assertTrue(texto.startswith("```geojson\n") and texto.endswith("\n```"))
-        elementos = json.loads(texto[11:-4])["features"]
+    @staticmethod
+    def elementos(texto):
+        assert texto.startswith("```geojson\n") and texto.endswith("\n```")
+        return json.loads(texto[11:-4])["features"]
+
+    def test_puntos_sin_otras_geometrias(self):
+        """En GitHub, una línea o un polígono junto a los puntos hace que estos desaparezcan."""
+        for texto in (mapa.visor(), mapa.en_linea(), mapa.infraestructura()):
+            self.assertEqual({e["geometry"]["type"] for e in self.elementos(texto)}, {"Point"})
+            self.assertLess(len(texto), 200_000)  # GitHub corta el README a los 512 KB
+
+    def test_infraestructura_sin_calidad(self):
+        elementos = self.elementos(mapa.infraestructura())
+        self.assertEqual({e["properties"]["Qué es"] for e in elementos}, {"Bocatoma", "Estación DGA", "Agua potable rural"})
+        self.assertFalse({k for e in elementos for k in e["properties"]} & {*mapa.VISOR.values(), *mapa.LINEA.values()})
+
+    def test_cauces_y_canales(self):
+        texto = mapa.cauces_y_canales()
+        elementos = self.elementos(texto)
+        self.assertLessEqual({e["geometry"]["type"] for e in elementos}, {"LineString", "Polygon", "MultiPolygon"})
         self.assertTrue(all(shape(e["geometry"]).is_valid for e in elementos))
-        claves = {k for e in elementos for k in e["properties"]}
-        self.assertLessEqual({"Bocatoma", "Canal de riego", "Estación DGA", "Agua potable rural", "Subcuenca"}, claves)
-        self.assertFalse(claves & {*mapa.VISOR.values(), *mapa.LINEA.values()})
-        self.assertLess(len(texto), 270_000)
+        self.assertLess(len(texto), 200_000)
 
     def test_bocatoma_usa_las_coordenadas_del_registro(self):
         propiedades = {"cod_boc": "0574001", "nom_can": "A", "tip_boc": "S/I", "tip_cap": "Gravitacional", "huso": "19S",
@@ -146,7 +159,6 @@ class Mapa(unittest.TestCase):
         for texto, fuente in ((mapa.visor(), "Visor ciudadano"), (mapa.en_linea(), "Sistema Hidrométrico en Línea")):
             puntos = [e for e in json.loads(texto[11:-4])["features"] if e["geometry"]["type"] == "Point"]
             self.assertEqual({p["properties"]["Fuente"] for p in puntos}, {fuente})
-            self.assertLess(len(texto), 200_000)  # GitHub corta el README a los 512 KB
         self.assertEqual(len(puntos), len(dga_linea.ESTACIONES))
 
 

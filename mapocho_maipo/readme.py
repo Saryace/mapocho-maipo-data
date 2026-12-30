@@ -168,7 +168,7 @@ def _capas() -> str:
         return len(leer_geojson(geo.GEO / nombre))
     largos = sum((e["properties"]["longitud_m"] or 0) >= mapa.KM_CANAL * 1000 for e in leer_geojson(geo.GEO / "canales_riego.geojson"))
     vigentes = {e["properties"]["codigo_bna"] for e in leer_geojson(geo.GEO / "estaciones_dga.geojson") if e["properties"]["vigente"]}
-    return tabla(["En el mapa", "Qué muestra", "Archivo completo"], [
+    return tabla(["Capa", "Qué muestra", "Archivo completo"], [
         ["Bocatoma", f"{cuenta('bocatomas.geojson')} puntos donde se saca agua de un río o estero hacia un canal",
          "[`bocatomas.geojson`](datos/geo/bocatomas.geojson)"],
         ["Canal de riego", f"Los {largos} canales de {mapa.KM_CANAL} km o más, de un total de {cuenta('canales_riego.geojson')}",
@@ -322,13 +322,23 @@ _Datos estáticos: cambian poco._
 Aquí está el territorio y su infraestructura: por dónde corre el agua, quién la saca y dónde se mide. No incluye mediciones;
 esas están en [Calidad del Agua](#calidad-del-agua).
 
-{mapa.cuenca()}
+**Mapa de bocatomas, estaciones y agua potable rural**
 
-Haga clic en un elemento para ver qué es:
+{mapa.infraestructura()}
+
+Los números agrupan puntos cercanos: acérquese para separarlos y haga clic en uno para ver qué es.
+
+**Mapa de subcuencas, ríos y canales de riego**
+
+{mapa.cauces_y_canales()}
+
+El área sombreada son las subcuencas; las líneas, los ríos Maipo y Mapocho y los canales de riego más largos.
+
+**Qué contiene cada capa**
 
 {_capas()}
 
-GitHub también muestra como mapa cada archivo `.geojson` de esta tabla: ábralo para ver esa capa sola.
+GitHub también muestra como mapa cada archivo `.geojson` de esta tabla: ábralo para ver esa capa sola y más detalle.
 
 El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las
 subcuencas 0572 (Mapocho alto) y 0573 (Mapocho bajo), y al Maipo todas las demás.
