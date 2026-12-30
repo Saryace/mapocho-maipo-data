@@ -228,6 +228,13 @@ elegir un punto se ve cómo han cambiado sus mediciones en el tiempo.
 **¿Cómo leerlo?** El visor muestra los valores tal como fueron informados y no dice si el agua es «buena» o «mala», porque
 sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa que el laboratorio informó un valor menor a 0,02.
 
+**Mapa del visor ciudadano**
+
+{mapa.visor()}
+
+Este mapa muestra solo estaciones del visor. Haga clic en un punto para ver quién informa y la última medición de pH, CE, cobre
+y manganeso, con su fecha, que puede ser de hace varios años. Las estaciones que el visor publica sin ubicación no aparecen.
+
 ### Respaldo en este repositorio
 
 Una [GitHub Action](.github/workflows/diario.yml) (una tarea automática) consulta las fuentes todos los días y guarda una
@@ -249,6 +256,13 @@ El [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat
 miden los sensores instalados en los ríos, con una lectura cada 30 minutos aproximadamente. A diferencia del visor y del
 laboratorio, aquí no hay muestras de agua analizadas ni metales: son mediciones automáticas de caudal, pH, conductividad
 eléctrica (CE), turbiedad y temperatura. Sirven para ver cambios rápidos en el río.
+
+**Mapa del Sistema Hidrométrico en Línea**
+
+{mapa.en_linea()}
+
+Este mapa muestra solo las cuatro estaciones con sensores que respalda este repositorio. Es una fuente distinta del visor. La
+ubicación de Rinconada de Maipú es aproximada: corresponde a una estación anterior del mismo lugar.
 
 **Última lectura de cada estación**
 
@@ -289,7 +303,8 @@ _Datos estáticos: cambian poco._
 
 {mapa.bloque()}
 
-Haga clic en un punto para ver la última medición de laboratorio de cada parámetro y su fecha. Las muestras no son
+Este mapa muestra las subcuencas y, como puntos, las muestras del Laboratorio Ambiental de la DGA. Haga clic en un punto para
+ver la última medición de cada parámetro y su fecha. Las muestras no son
 simultáneas, y las que el informe entrega sin código de estación no aparecen en el mapa.
 
 El Mapocho es afluente del Maipo, así que ambos comparten la cuenca BNA 057. Aquí se asignan al Mapocho las

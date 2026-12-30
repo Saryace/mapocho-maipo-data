@@ -125,6 +125,13 @@ class Mapa(unittest.TestCase):
         self.assertTrue(all(shape(e["geometry"]).is_valid for e in elementos))
         self.assertLess(len(texto), 100_000)
 
+    def test_un_mapa_por_fuente(self):
+        for texto, fuente in ((mapa.visor(), "Visor ciudadano"), (mapa.en_linea(), "Sistema Hidrométrico en Línea")):
+            puntos = [e for e in json.loads(texto[11:-4])["features"] if e["geometry"]["type"] == "Point"]
+            self.assertEqual({p["properties"]["Fuente"] for p in puntos}, {fuente})
+            self.assertLess(len(texto), 200_000)  # GitHub corta el README a los 512 KB
+        self.assertEqual(len(puntos), len(dga_linea.ESTACIONES))
+
 
 class EnLinea(unittest.TestCase):
     TABLA = """Pagina 1 de 1<table><tr><th>Nro.</th><th>Fecha</th><th>PH (ph)</th><th>Caudal (m3/seg)</th></tr>
