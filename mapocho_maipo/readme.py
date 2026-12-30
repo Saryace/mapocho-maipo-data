@@ -1,11 +1,12 @@
 """Arma README.md a partir de los archivos de datos/. No editar README.md a mano."""
 from __future__ import annotations
 
+import json
 from collections import Counter, defaultdict
 
 from . import mapa
 from .comun import DATOS, RAIZ, ahora, cauce_principal, escribir_si_cambia, leer_csv, leer_geojson
-from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, geo
+from .fuentes import ciren_erosion, datos_gob, dga_laboratorio, dga_linea, dga_visor, geo
 
 ROTULOS = {
     "cuencas": ("Cuenca y subcuencas", "DGA, Mapoteca Digital"),
@@ -16,6 +17,7 @@ ROTULOS = {
     "indice_calidad": ("Índice de Calidad de Aguas", "DGA, Mapoteca Digital"),
     "erosion": ("Erosión de suelos", "CIREN (MINAGRI)"),
     "dga_laboratorio": ("Laboratorio Ambiental", "DGA"),
+    "dga_visor": ("Visor ciudadano de calidad de aguas", "MOP; informan DGA, SISS y otros"),
     "dga_en_linea": ("Sistema Hidrométrico en Línea", "DGA, datos preliminares"),
     "datos_gob_cl": ("Catálogo datos.gob.cl", "SISS, MINSAL, MINAGRI, DGA/MOP, MMA"),
 }
@@ -55,6 +57,28 @@ def _laboratorio() -> str:
     for (fecha, hora, lugar, informe, _), valores in sorted(muestras.items(), reverse=True)[:MAX_MUESTRAS]:
         filas.append([f"{fecha} {hora}", lugar, *(valores.get(c, "") for c, _ in LAB), informe])
     return tabla(["Fecha", "Lugar", *(r for _, r in LAB), "Informe"], filas)
+
+
+def _visor() -> str:
+    if not dga_visor.ORIGEN.exists():
+        return "_Sin datos todavía._"
+    o = json.loads(dga_visor.ORIGEN.read_text(encoding="utf-8"))
+    planillas = "\n".join(f"- `{p}`" for p in o["planillas"])
+    return f"""**¿De dónde salen los datos?** De muestras informadas por los organismos de la tabla y reunidas en planillas Excel, que el
+visor declara como su origen. No es una medición en tiempo real.
+
+{tabla(["Quién informa", "Estaciones"], [[n, c] for n, c in o["organismos"].items()])}
+
+En total son {o["mediciones"]:,} mediciones de {o["parametros"]} parámetros (pH, metales, sales y nutrientes, entre otros) en
+{o["estaciones"]} estaciones, tomadas entre el {o["desde"]} y el {o["hasta"]}. Incluye datos muy anteriores al derrame, que sirven
+para comparar.
+
+Planillas que declara la versión respaldada:
+
+{planillas}
+
+Las planillas mismas no están publicadas, pero el visor sí publica las mediciones, y eso es lo que se respalda aquí.""".replace(
+        f"{o['mediciones']:,}", f"{o['mediciones']:,}".replace(",", "."))
 
 
 def _linea() -> str:
@@ -131,6 +155,9 @@ def _archivos() -> str:
         ("datos/suelo/riesgo_erosion_potencial.geojson", "Riesgo de erosión potencial"),
         ("datos/suelo/erosion_resumen.csv", "Superficie por clase de erosión, para cada mapa y cauce"),
         ("datos/calidad/dga_laboratorio.csv", "Resultados de laboratorio, una fila por muestra y parámetro"),
+        ("datos/calidad/visor_mediciones.csv", "Visor ciudadano: una fila por medición"),
+        ("datos/calidad/visor_estaciones.csv", "Visor ciudadano: estaciones, organismo que informa y coordenadas"),
+        ("datos/calidad/visor_origen.json", "Visor ciudadano: planillas de origen y totales"),
         ("datos/calidad/dga_en_linea/", "Lecturas instantáneas, un CSV por mes"),
         ("datos/catalogo/", "Archivos sobre agua en datos.gob.cl, un CSV por organismo"),
         ("datos/estado.json", "Resultado de la última descarga de cada fuente"),
@@ -173,20 +200,7 @@ El [visor ciudadano](https://snia.mop.gob.cl/calidad-de-las-aguas/) es un mapa p
 Obras Públicas (MOP). Cada punto es un lugar donde se toman muestras de agua: un río, un pozo, una laguna u otra obra. Al
 elegir un punto se ve cómo han cambiado sus mediciones en el tiempo.
 
-**¿De dónde salen los datos?** De muestras informadas por cinco organismos y reunidas en dos planillas Excel sobre Los
-Bronces, que el visor declara como su origen. No es una medición en tiempo real. Revisado el 30 de diciembre de 2026:
-
-| Quién informa | Estaciones |
-| --- | --- |
-| Dirección General de Aguas (DGA) | 201 |
-| Aguas Andinas | 10 |
-| Anglo American | 7 |
-| Superintendencia de Servicios Sanitarios (SISS) | 6 |
-| Lo Barnechea | 3 |
-
-En total son 151.222 mediciones de 97 parámetros (pH, metales, sales y nutrientes, entre otros) en 227 estaciones, tomadas
-entre mayo de 1966 y el 22 de diciembre de 2026. Es decir, incluye muchos datos anteriores al derrame, que sirven para
-comparar.
+{_visor()}
 
 **¿Cómo leerlo?** El visor muestra los valores tal como fueron informados y no dice si el agua es «buena» o «mala», porque
 sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa que el laboratorio informó un valor menor a 0,02.
@@ -196,11 +210,12 @@ sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa
 Una [GitHub Action](.github/workflows/diario.yml) (una tarea automática) consulta las fuentes todos los días y guarda una
 copia aquí. Así queda un respaldo con historial, aunque la página original cambie o deje de funcionar.
 
+- **Con respaldo:** todas las mediciones del visor ciudadano, en [`visor_mediciones.csv`](datos/calidad/visor_mediciones.csv),
+  y sus estaciones, en [`visor_estaciones.csv`](datos/calidad/visor_estaciones.csv).
 - **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
   en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
 - **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
   de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
-- **Aún sin respaldo:** el visor ciudadano. Por ahora hay que consultarlo en su página.
 
 ### Últimas muestras de laboratorio
 

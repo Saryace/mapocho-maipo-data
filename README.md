@@ -14,7 +14,7 @@ los ríos **Mapocho** y **Maipo**.
 | [Datos Agronómicos](#datos-agronómicos) | Último censo agropecuario | Por agregar |
 | [Datos de Suelo](#datos-de-suelo) | Estudio agrológico y erosión, de CIREN | Estáticos |
 
-**Última actualización: 2026-12-30 18:21 (hora de Chile).** Versión preliminar.
+**Última actualización: 2026-12-30 18:26 (hora de Chile).** Versión preliminar.
 
 > [!IMPORTANT]
 > Este repositorio reúne datos publicados por organismos del Estado, pero no es un sitio oficial. Los datos en línea
@@ -31,8 +31,8 @@ El [visor ciudadano](https://snia.mop.gob.cl/calidad-de-las-aguas/) es un mapa p
 Obras Públicas (MOP). Cada punto es un lugar donde se toman muestras de agua: un río, un pozo, una laguna u otra obra. Al
 elegir un punto se ve cómo han cambiado sus mediciones en el tiempo.
 
-**¿De dónde salen los datos?** De muestras informadas por cinco organismos y reunidas en dos planillas Excel sobre Los
-Bronces, que el visor declara como su origen. No es una medición en tiempo real. Revisado el 30 de diciembre de 2026:
+**¿De dónde salen los datos?** De muestras informadas por los organismos de la tabla y reunidas en planillas Excel, que el
+visor declara como su origen. No es una medición en tiempo real.
 
 | Quién informa | Estaciones |
 | --- | --- |
@@ -42,9 +42,16 @@ Bronces, que el visor declara como su origen. No es una medición en tiempo real
 | Superintendencia de Servicios Sanitarios (SISS) | 6 |
 | Lo Barnechea | 3 |
 
-En total son 151.222 mediciones de 97 parámetros (pH, metales, sales y nutrientes, entre otros) en 227 estaciones, tomadas
-entre mayo de 1966 y el 22 de diciembre de 2026. Es decir, incluye muchos datos anteriores al derrame, que sirven para
-comparar.
+En total son 151.222 mediciones de 97 parámetros (pH, metales, sales y nutrientes, entre otros) en
+227 estaciones, tomadas entre el 1966-05-28 y el 2026-12-22. Incluye datos muy anteriores al derrame, que sirven
+para comparar.
+
+Planillas que declara la versión respaldada:
+
+- `Consolidado_Reportes_LosBronces_V8-bafdad.xlsx`
+- `Consolidado_Incidencia_Los Bronces_29_12.xlsx`
+
+Las planillas mismas no están publicadas, pero el visor sí publica las mediciones, y eso es lo que se respalda aquí.
 
 **¿Cómo leerlo?** El visor muestra los valores tal como fueron informados y no dice si el agua es «buena» o «mala», porque
 sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa que el laboratorio informó un valor menor a 0,02.
@@ -54,11 +61,12 @@ sus datos no incluyen normas ni límites. Un resultado como «< 0,02» significa
 Una [GitHub Action](.github/workflows/diario.yml) (una tarea automática) consulta las fuentes todos los días y guarda una
 copia aquí. Así queda un respaldo con historial, aunque la página original cambie o deje de funcionar.
 
+- **Con respaldo:** todas las mediciones del visor ciudadano, en [`visor_mediciones.csv`](datos/calidad/visor_mediciones.csv),
+  y sus estaciones, en [`visor_estaciones.csv`](datos/calidad/visor_estaciones.csv).
 - **Con respaldo:** los informes del [Laboratorio Ambiental de la DGA](https://sniaqa.mop.gob.cl/informes-laboratorio-ambiental/),
   en [`dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv).
 - **En preparación:** el [Sistema Hidrométrico en Línea](https://snia.mop.gob.cl/dgasat/pages/dgasat_main/dgasat_main.htm)
   de la DGA. Su situación diaria aparece en [Estado de las fuentes](#estado-de-las-fuentes).
-- **Aún sin respaldo:** el visor ciudadano. Por ahora hay que consultarlo en su página.
 
 ### Últimas muestras de laboratorio
 
@@ -157,6 +165,7 @@ También hay mapas de [riesgo de erosión actual](datos/suelo/riesgo_erosion_act
 | Índice de Calidad de Aguas | DGA, Mapoteca Digital | 📌 estática | 2026-12-27 20:36 | 100 puntos (2014–2017) |
 | Erosión de suelos | CIREN (MINAGRI) | 📌 estática | 2026-12-27 20:50 | 3 mapas |
 | Laboratorio Ambiental | DGA | ✅ al día | 2026-12-30 14:45 | 41 informes, 4025 resultados, última muestra 2026-12-22 |
+| Visor ciudadano de calidad de aguas | MOP; informan DGA, SISS y otros | ✅ al día | 2026-12-30 18:25 | 227 estaciones, 151222 mediciones, última muestra 2026-12-22 |
 | Sistema Hidrométrico en Línea | DGA, datos preliminares | ⚠️ falló | nunca | – |
 | Catálogo datos.gob.cl | SISS, MINSAL, MINAGRI, DGA/MOP, MMA | ✅ al día | 2026-12-30 14:53 | SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 4 (conjuntos) |
 
@@ -191,6 +200,9 @@ vuelven a descargar cada 30 días.
 | [`datos/suelo/riesgo_erosion_potencial.geojson`](datos/suelo/riesgo_erosion_potencial.geojson) | Riesgo de erosión potencial |
 | [`datos/suelo/erosion_resumen.csv`](datos/suelo/erosion_resumen.csv) | Superficie por clase de erosión, para cada mapa y cauce |
 | [`datos/calidad/dga_laboratorio.csv`](datos/calidad/dga_laboratorio.csv) | Resultados de laboratorio, una fila por muestra y parámetro |
+| [`datos/calidad/visor_mediciones.csv`](datos/calidad/visor_mediciones.csv) | Visor ciudadano: una fila por medición |
+| [`datos/calidad/visor_estaciones.csv`](datos/calidad/visor_estaciones.csv) | Visor ciudadano: estaciones, organismo que informa y coordenadas |
+| [`datos/calidad/visor_origen.json`](datos/calidad/visor_origen.json) | Visor ciudadano: planillas de origen y totales |
 | `datos/calidad/dga_en_linea/` (pendiente) | Lecturas instantáneas, un CSV por mes |
 | [`datos/catalogo/`](datos/catalogo/) | Archivos sobre agua en datos.gob.cl, un CSV por organismo |
 | [`datos/estado.json`](datos/estado.json) | Resultado de la última descarga de cada fuente |

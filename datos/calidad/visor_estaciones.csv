@@ -1,0 +1,228 @@
+estacion,organismo,tipo,longitud,latitud,mediciones,desde,hasta
+APR Aguila Norte-sur,DGA,Acuífero,-70.73759,-33.90526,331,2015-10-29,2025-11-12
+APR Angostura de Mostazal Pozo 2,DGA,Acuífero,-70.71584,-33.92834,128,2014-10-13,2023-11-18
+APR Aparicion de Paine,DGA,Acuífero,-70.65343,-33.79137,357,2015-10-28,2025-11-12
+APR Batuco-santa Sara,DGA,Acuífero,-70.77037,-33.22329,124,2022-06-15,2025-05-15
+APR Caleu,DGA,Acuífero,-70.99428,-32.99912,64,2022-06-13,2023-11-28
+APR Campusano la Estancilla,DGA,Acuífero,-70.80815,-33.75887,356,2015-10-27,2025-11-12
+APR Cardonal Bajo,DGA,Acuífero,-70.66815,-33.85443,144,2015-10-28,2020-10-28
+APR Casas de Peuco,DGA,Acuífero,-70.63445,-33.9425,124,2014-10-13,2025-01-20
+APR Casas de Pudahuel,DGA,Acuífero,-70.82219,-33.43331,93,2022-06-17,2025-01-30
+APR Cerrillos,DGA,Acuífero,-71.0254,-33.44552,64,2022-10-13,2023-11-25
+APR Chacabuco,DGA,Acuífero,-70.68465,-33.02377,94,2022-06-14,2025-02-07
+APR Chada,DGA,Acuífero,-70.66482,-33.89692,132,2022-06-28,2025-11-13
+APR Chinique,DGA,Acuífero,-71.08095,-33.68775,64,2022-06-24,2024-01-03
+APR Cholqui Manantiales,DGA,Acuífero,-71.13484,-33.77608,93,2022-05-18,2025-01-27
+APR Chorombo,DGA,Acuífero,-71.23791,-33.49774,64,2022-06-16,2023-11-25
+APR Codigua el Esfuerzo,DGA,Acuífero,-71.32595,-33.74748,118,2015-10-13,2023-11-15
+APR Colliguay - Marga Marga,DGA,Acuífero,-71.14118,-33.17107,144,2015-11-10,2025-04-23
+APR Colo Colo,DGA,Acuífero,-70.76556,-33.36071,93,2022-06-16,2025-01-23
+APR Colonia Kennedy,DGA,Acuífero,-70.71232,-33.88053,367,2015-10-29,2025-11-13
+APR Culipran,DGA,Acuífero,-71.23346,-33.78913,414,2015-10-14,2025-11-11
+APR Cuncumen,DGA,Acuífero,-71.41966,-33.73353,206,2015-11-13,2024-05-23
+APR Espinalillo,DGA,Acuífero,-70.94757,-33.00238,64,2022-06-13,2023-11-28
+APR Estacion Colina,DGA,Acuífero,-70.73648,-33.26885,64,2022-06-15,2024-01-02
+APR Estacion Polpaico,DGA,Acuífero,-70.88727,-33.16697,117,2015-10-05,2023-11-28
+APR Gacitua,DGA,Acuífero,-70.90455,-33.73053,279,2015-10-26,2025-11-13
+APR Hermanos Carrera,DGA,Acuífero,-70.67704,-33.26552,339,2015-10-06,2025-11-12
+APR Hospital Champa,DGA,Acuífero,-70.74815,-33.86219,376,2015-10-28,2025-11-12
+APR Huechun Bajo,DGA,Acuífero,-71.28873,-33.72025,148,2015-10-09,2025-02-06
+APR Huechun de Tiltil,DGA,Acuífero,-70.77182,-33.0767,116,2015-10-05,2024-05-08
+APR Huelquen,DGA,Acuífero,-70.63482,-33.8447,75,2015-10-28,2018-09-13
+APR Lo Alvarado,DGA,Acuífero,-71.06987,-33.4678,60,2022-06-17,2025-01-30
+APR Lo Ovalle,DGA,Acuífero,-71.07122,-33.49191,330,2015-10-20,2025-11-11
+APR Lonquen-sorrento,DGA,Acuífero,-70.85261,-33.69387,94,2022-06-22,2025-01-14
+APR Mallarauco,DGA,Acuífero,-71.10907,-33.58833,340,2015-10-09,2025-05-14
+APR Manuel Rodriguez,DGA,Acuífero,-70.67982,-33.24163,360,2015-10-06,2025-11-18
+APR Maria Pinto Pozo 3,DGA,Acuífero,-71.12151,-33.50941,255,2015-10-21,2024-10-22
+APR Maria Pinto Pozo 4,DGA,Acuífero,-71.12151,-33.50941,199,2018-03-13,2024-04-23
+APR Miraflores,DGA,Acuífero,-71.05039,-33.42303,249,2015-10-22,2025-05-14
+APR Monte las Mercedes,DGA,Acuífero,-70.88676,-33.79554,94,2022-06-22,2025-01-22
+APR Noviciado-peralito,DGA,Acuífero,-70.88149,-33.39747,93,2022-06-17,2025-01-30
+APR Nuevo Porvenir,DGA,Acuífero,-70.84851,-33.27219,213,2015-10-30,2025-11-18
+APR Olea,DGA,Acuífero,-70.86984,-33.76165,94,2022-06-22,2025-01-24
+APR Pelvin,DGA,Acuífero,-70.91317,-33.6033,129,2015-10-23,2021-10-25
+APR Popeta,DGA,Acuífero,-71.27179,-33.82941,335,2015-10-14,2025-11-18
+APR Puangue,DGA,Acuífero,-71.31514,-33.66386,297,2015-10-08,2025-11-18
+APR Punta Peuco,DGA,Acuífero,-70.82259,-33.11357,83,2015-10-05,2025-01-22
+APR Puntilla de Lonquen,DGA,Acuífero,-70.82372,-33.74969,60,2022-06-22,2025-01-22
+APR Quilapilun,DGA,Acuífero,-70.69676,-33.0919,268,2015-10-06,2025-11-20
+APR Rangue los Hornos,DGA,Acuífero,-70.94788,-33.84053,93,2022-05-20,2025-01-22
+APR Reina Norte,DGA,Acuífero,-70.68898,-33.17602,209,2015-10-07,2025-11-24
+APR Rosa de Esmeralda,DGA,Acuífero,-71.25789,-33.65859,30,2022-06-23,2022-06-23
+APR Rumay-campo Lindo,DGA,Acuífero,-71.24735,-33.79636,383,2015-10-08,2025-11-20
+APR Rungue,DGA,Acuífero,-70.88687,-33.00624,117,2015-10-30,2024-04-08
+APR San Alfonso,DGA,Acuífero,-70.31757,-33.72831,94,2022-07-22,2025-01-23
+APR San Antonio de Aguas,DGA,Acuífero,-71.01761,-33.71802,332,2015-10-26,2025-11-18
+APR San Jose de Melipilla,DGA,Acuífero,-71.23039,-33.60942,385,2015-10-08,2025-11-20
+APR San Manuel,DGA,Acuífero,-71.27956,-33.76608,300,2015-10-14,2025-11-19
+APR San Valentin-la Union,DGA,Acuífero,-71.35347,-33.77137,84,2015-10-13,2022-06-23
+APR San Vicente de Naltahua,DGA,Acuífero,-70.94288,-33.72663,227,2015-11-02,2023-11-21
+APR Santa Elisa,DGA,Acuífero,-70.98539,-33.58191,358,2015-10-09,2025-11-19
+APR Santa Filomena las Vertientes,DGA,Acuífero,-70.79761,-33.79998,198,2015-10-27,2025-05-13
+APR Santa Filomena-san Luis,DGA,Acuífero,-70.65676,-33.20913,64,2022-06-15,2023-11-17
+APR Santa Ines de Pataguillas,DGA,Acuífero,-70.98399,-33.50914,391,2015-10-21,2025-05-14
+APR Santa Luisa,DGA,Acuífero,-70.6926,-33.27051,316,2015-10-06,2024-04-24
+APR Santa Margarita,DGA,Acuífero,-70.89192,-33.65117,89,2018-03-19,2020-10-27
+APR Santa Maria del Estero,DGA,Acuífero,-70.3351,-33.64792,93,2022-10-12,2025-01-23
+APR Santa Mariana la Manresa,DGA,Acuífero,-70.98789,-33.69609,60,2022-06-24,2025-01-31
+APR Santa Marta de Liray,DGA,Acuífero,-70.73205,-33.23856,64,2022-06-15,2023-11-17
+APR Santa Marta las Turbinas,DGA,Acuífero,-70.62871,-33.85554,94,2022-06-28,2025-01-21
+APR Santa Matilde,DGA,Acuífero,-70.79149,-33.10412,163,2015-10-05,2025-11-20
+APR Valle Hermoso Violeta Parra,DGA,Acuífero,-70.71611,-33.92584,128,2014-10-13,2023-11-20
+APR Villa las Mercedes,DGA,Acuífero,-70.884,-33.78192,60,2022-06-22,2025-01-24
+APR el Bollenar,DGA,Acuífero,-71.17152,-33.56859,398,2015-10-08,2025-11-13
+APR el Cerrillo,DGA,Acuífero,-70.7012,-33.76719,380,2015-10-28,2025-11-12
+APR el Colorado,DGA,Acuífero,-70.71743,-33.07285,94,2022-06-14,2025-01-22
+APR el Curato,DGA,Acuífero,-70.8176,-33.59136,64,2022-05-20,2024-01-03
+APR el Labrador,DGA,Acuífero,-70.87315,-33.70108,290,2015-10-23,2025-11-11
+APR el Lucero,DGA,Acuífero,-70.879,-33.25412,64,2022-06-15,2024-01-02
+APR el Melocoton,DGA,Acuífero,-70.33397,-33.68608,94,2022-07-22,2025-01-23
+APR el Paico Alto,DGA,Acuífero,-71.04483,-33.65886,60,2022-06-24,2025-01-13
+APR el Principal,DGA,Acuífero,-70.55203,-33.72414,64,2022-06-28,2023-11-16
+APR el Romeral,DGA,Acuífero,-70.74537,-33.69414,413,2015-10-29,2025-11-12
+APR el Rosario,DGA,Acuífero,-71.14627,-33.50949,94,2022-06-16,2025-02-20
+APR el Rosario los Olmos,DGA,Acuífero,-71.00206,-33.65635,60,2022-06-24,2025-01-14
+APR el Trebal,DGA,Acuífero,-70.82565,-33.54247,64,2022-05-20,2023-11-14
+APR el Vinculo,DGA,Acuífero,-70.88037,-33.87665,411,2015-10-29,2025-11-13
+APR la Esperanza-santa Monica,DGA,Acuífero,-70.86316,-33.55219,131,2015-10-22,2019-03-21
+APR la Esperanza-santa Monica-los Aromos,DGA,Acuífero,-70.86519,-33.55447,33,2018-10-18,2025-01-31
+APR la Estancilla de Nos,DGA,Acuífero,-70.69786,-33.65663,44,2022-10-12,2023-04-12
+APR la Islita,DGA,Acuífero,-70.86067,-33.73997,94,2022-06-22,2025-01-24
+APR la Lumbrera,DGA,Acuífero,-71.28317,-33.65136,29,2022-06-23,2022-06-23
+APR la Palma,DGA,Acuífero,-71.28485,-33.45746,30,2022-06-16,2022-06-16
+APR la Vega,DGA,Acuífero,-71.175,-33.70464,91,2016-03-15,2024-01-03
+APR la Viluma,DGA,Acuífero,-71.07901,-33.77025,64,2022-05-18,2024-01-03
+APR las Canteras,DGA,Acuífero,-70.69704,-33.29107,328,2015-10-06,2025-11-12
+APR las Lomas de Culipran,DGA,Acuífero,-71.2704,-33.78858,353,2015-10-14,2025-11-13
+APR las Mercedes,DGA,Acuífero,-71.18524,-33.49139,60,2022-06-16,2025-01-30
+APR las Rosas,DGA,Acuífero,-71.1265,-33.40801,268,2015-10-22,2025-11-12
+APR los Diecisiete,DGA,Acuífero,-70.72287,-33.26274,360,2015-10-30,2025-11-18
+APR los Maitenes de Ulmen,DGA,Acuífero,-71.29984,-33.79859,60,2022-06-23,2025-01-27
+APR los Rulos,DGA,Acuífero,-71.08234,-33.46303,322,2015-10-20,2025-11-18
+Agua Cruda - Llegada a Planta,Aguas Andinas,Infraestructura,,,974,2026-11-18,2026-11-30
+Agua Cruda - Llegada a Planta,SISS,Infraestructura,,,4,2026-12-03,2026-12-03
+Agua Neutralizada,AngloAmerican,Otro,-70.33665,-33.17429,153,2026-12-03,2026-12-16
+Canal Bombilla,DGA,Infraestructura,-70.84696,-33.55273,36,2026-12-07,2026-12-07
+Canal Chinihue,DGA,Infraestructura,-71.05089,-33.68924,32,2026-12-09,2026-12-09
+Canal Colina en Compuerta Vargas,DGA,Infraestructura,-70.64918,-33.1778,2472,1969-08-27,2026-12-17
+Canal El Bollo,DGA,Infraestructura,-70.36427,-33.35608,35,2026-12-02,2026-12-02
+Canal Esperanza Alto,DGA,Infraestructura,-70.82265,-33.50616,36,2026-12-07,2026-12-07
+Canal Esperanza Bajo,DGA,Infraestructura,-70.84811,-33.54763,36,2026-12-07,2026-12-07
+Canal Las Mercedes,DGA,Infraestructura,-71.08364,-33.40508,36,2026-12-07,2026-12-07
+Canal Lo Aguirre,DGA,Infraestructura,-70.98618,-33.6886,32,2026-12-09,2026-12-09
+Canal Manresa,DGA,Infraestructura,-71.05089,-33.68925,32,2026-12-09,2026-12-09
+Canal Paico,DGA,Infraestructura,-70.9412,-33.65505,32,2026-12-09,2026-12-09
+Canal Romero,DGA,Infraestructura,-70.88214,-33.61719,32,2026-12-09,2026-12-09
+Canal San Carlos en Desembocadura Rio Mapocho,DGA,Río o quebrada,-70.60683,-33.41635,2872,1966-05-28,2018-02-21
+Canal San José,DGA,Infraestructura,-71.00859,-33.69683,32,2026-12-09,2026-12-09
+Canal San Miguel,DGA,Infraestructura,-70.93471,-33.65425,32,2026-12-09,2026-12-09
+Canal TUC Castillo y Santa Cruz,DGA,Infraestructura,-70.83821,-33.5525,36,2026-12-07,2026-12-07
+Confluencia Estero La Disputada,DGA,Río o quebrada,-70.33655,-33.17766,108,2026-12-01,2026-12-19
+Estero Arrayan en Desembocadura (CA),DGA,Río o quebrada,-70.48518,-33.36136,458,1968-06-24,1980-03-04
+Estero Arrayan en la Montosa,DGA,Río o quebrada,-70.45941,-33.32892,40,2026-12-17,2026-12-17
+Estero Codegua en Panamericana (CA),DGA,Río o quebrada,-70.73549,-34.02054,30,1973-06-25,1975-07-24
+Estero Codegua en la Leonera,DGA,Río o quebrada,-70.56268,-34.03136,2569,1995-03-06,2025-11-21
+Estero Lampa antes Rio Mapocho (CA),DGA,Río o quebrada,-70.8288,-33.4366,4373,1972-12-28,2025-11-17
+Estero Manzanito en Puente Manzanito,DGA,Río o quebrada,-70.33039,-33.34763,308,2018-06-18,2025-12-15
+Estero Morales antes Rio Volcan (CA),DGA,Río o quebrada,-70.08542,-33.82055,49,1972-10-28,1981-04-07
+Estero Peuco en Panamericana (CA),DGA,Río o quebrada,-70.71196,-33.94743,2441,1973-11-30,2025-11-21
+Estero Pintue en Pasarela antes de Laguna Aculeo,DGA,Río o quebrada,,,46,2025-02-04,2025-11-26
+Estero Plomito,DGA,Sin clasificar,,,37,2026-12-19,2026-12-19
+Estero Plomito-Dolores,DGA,Río o quebrada,-70.33748,-33.17538,35,2026-12-01,2026-12-01
+Estero Puangue antes Pte Curacavi Nueva,DGA,Río o quebrada,-71.15512,-33.39274,451,2017-09-27,2025-11-17
+Estero Puangue antes de Junta Q.las Lajas,DGA,Río o quebrada,-71.15221,-33.25503,117,2022-11-10,2025-11-17
+Estero Puangue en Curacavi (CA,DGA,Río o quebrada,-71.15512,-33.39274,509,1972-11-22,2024-12-17
+Estero Puangue en Ruta 78,DGA,Río o quebrada,-71.33707,-33.66144,4867,1973-03-01,2025-10-20
+Estero San Alfonso antes Rio Maipo (CA),DGA,Río o quebrada,-70.28544,-33.7372,131,1972-11-20,1975-12-12
+Estero Yerba Loca,Aguas Andinas,Río o quebrada,,,75,2026-11-23,2026-11-30
+Estero Yerba Loca,SISS,Sin clasificar,,,21,2026-11-30,2026-12-17
+Estero Yerba Loca antes Junta San Francisco,DGA,Río o quebrada,-70.36402,-33.34451,3040,1986-07-16,2026-12-04
+Estero Yerba Loca antes Junta San Francisco (Aguas Andinas),Aguas Andinas,Río o quebrada,,,25,2026-11-19,2026-11-19
+Laguna Norte Batuco,DGA,Río o quebrada,-70.83224,-33.19743,13,2016-03-23,2016-03-23
+Laguna de Aculeo Frente Puntilla Leon,DGA,Lago o laguna,-70.91746,-33.8504,2742,1988-12-13,2025-11-26
+Laguna de Aculeo Frente a Casa de Bombas,DGA,Lago o laguna,-70.93346,-33.82876,2142,1988-12-13,2025-11-26
+Laguna de Aculeo en Sector Desague,DGA,Lago o laguna,-70.89402,-33.85181,2287,1988-12-13,2025-11-26
+PLS Afluente Planta Neutralización,AngloAmerican,Otro,-70.3358,-33.17652,181,2026-12-03,2026-12-16
+Pozo Agricola Hermanos Poblete,DGA,Acuífero,-70.822,-33.57131,1989,1992-11-02,2018-10-29
+Pozo Asentamiento Central Lo Vargas,DGA,Acuífero,-70.8727,-33.27829,1875,1992-10-22,2022-11-23
+Pozo Asentamiento Malloco,DGA,Acuífero,-70.8427,-33.59164,2046,1991-04-22,2021-11-23
+Pozo Casas de Colo Colo,DGA,Acuífero,-70.76522,-33.36243,1568,2003-01-09,2023-06-13
+Pozo Cementerio Metropolitano,DGA,Acuífero,-70.68057,-33.5278,2160,1992-08-10,2025-10-14
+Pozo Chacra el Olivo,DGA,Acuífero,-70.77157,-33.47802,2295,1991-04-22,2025-10-14
+Pozo Club de Golf,DGA,Acuífero,-70.58914,-33.40489,2291,1992-08-06,2025-10-15
+Pozo Complejo Angostura,DGA,Acuífero,-70.73614,-33.90058,1475,2004-09-21,2025-10-14
+Pozo Crucero Peralillo,DGA,Acuífero,-70.84883,-33.36758,2148,1993-01-27,2025-10-15
+Pozo Estadio Corfo(las Condes),DGA,Acuífero,-70.52302,-33.37776,1964,1992-08-06,2025-10-15
+Pozo Fundo Cachantun,DGA,Acuífero,-70.65742,-33.80414,2127,1991-08-02,2025-10-14
+Pozo Fundo el Algarrobal,DGA,Acuífero,-70.7062,-33.27235,2180,1975-09-03,2025-10-15
+Pozo Fundo las Casas Asentamiento Colo Colo,DGA,Acuífero,-70.76492,-33.36302,571,1992-07-16,2001-07-10
+Pozo Inia,DGA,Acuífero,-70.62651,-33.5716,1994,1993-01-22,2017-05-09
+"Pozo Parque O""higgins",DGA,Acuífero,-70.66077,-33.466,2022,1992-08-06,2025-10-14
+Pozo Parque Rio Clarillo,DGA,Acuífero,-70.49309,-33.72228,30,2025-02-04,2025-02-04
+Rio Angostura Aguas Arriba Puente Champa,DGA,Río o quebrada,-70.7652,-33.85638,296,2018-06-14,2025-12-22
+Rio Angostura en Valdivia de Paine,DGA,Río o quebrada,-70.88353,-33.81123,4474,1985-04-16,2025-10-20
+Rio Clarillo Entre Qda Encanado y Qda la Tinaja,DGA,Río o quebrada,-70.47256,-33.72672,264,2018-06-14,2025-11-24
+Rio Clarillo antes Junta Rio Maipo,DGA,Río o quebrada,-70.63053,-33.6471,2411,1995-03-08,2025-11-24
+Rio Colorado antes Junta Rio Maipo,DGA,Río o quebrada,-70.37035,-33.59306,2760,1966-06-04,2025-06-23
+Rio Colorado antes Junta Rio Olivares,DGA,Río o quebrada,-70.13742,-33.49515,245,2018-06-18,2025-06-23
+Rio Maipo Despues de Estero Manzanito,DGA,Río o quebrada,-70.29723,-33.74051,248,2018-06-04,2025-06-18
+Rio Maipo Despues de Junta E.cholqui,DGA,Río o quebrada,-71.26302,-33.73764,282,2018-06-13,2025-12-22
+Rio Maipo antes de Canal San Carlos,DGA,Río o quebrada,-70.4699,-33.59137,271,2018-06-18,2025-06-18
+Rio Maipo antes de Junta Rio Clarillo,DGA,Río o quebrada,-70.62602,-33.64192,1800,2015-01-12,2025-11-24
+Rio Maipo en Cabimbao,DGA,Río o quebrada,-71.53049,-33.76756,4289,1986-07-25,2026-12-22
+Rio Maipo en Chignigue (juncal),DGA,Río o quebrada,-71.1105,-33.70235,106,1968-06-26,1972-07-18
+Rio Maipo en Desembocadura (CA),DGA,Río o quebrada,-71.61889,-33.62118,340,2022-04-28,2026-12-20
+Rio Maipo en Naltahua,DGA,Río o quebrada,-70.91825,-33.72941,4310,1990-01-25,2025-10-20
+Rio Maipo en Panamericana (CA),DGA,Río o quebrada,-70.72245,-33.68916,133,1972-11-21,1975-04-16
+Rio Maipo en Puente Lo Gallardo,DGA,Sin clasificar,,,32,2026-12-22,2026-12-22
+Rio Maipo en Puente San Ramon (CA),DGA,Río o quebrada,-70.57493,-33.62659,325,1966-06-04,2020-09-09
+Rio Maipo en Puente los Morros (CA),DGA,Río o quebrada,-70.65213,-33.65387,2080,1997-03-06,2018-01-08
+Rio Maipo en San Jose de Maipo,DGA,Río o quebrada,-70.35321,-33.63192,1838,2015-01-12,2025-11-10
+Rio Maipo en Viluco (CA),DGA,Río o quebrada,-70.81881,-33.75387,201,1972-11-21,1975-07-23
+Rio Maipo en el Manzano,DGA,Río o quebrada,-70.37933,-33.59738,3184,1968-06-29,2018-01-08
+Rio Maipo en el Rosario,DGA,Río o quebrada,-70.9259,-33.76249,146,1966-06-04,1972-04-18
+Rio Maipo en la Obra (CA),DGA,Río o quebrada,-70.46877,-33.58719,51,1969-01-08,1979-03-13
+Rio Maipo en las Lajas (CA),DGA,Río o quebrada,-70.41841,-33.57884,938,1966-05-31,1980-06-03
+Rio Maipo en las Melosas,DGA,Río o quebrada,-70.19822,-33.85192,4477,1966-06-04,2025-11-10
+Rio Mapocho D/junta con Zanjon de la Aguada,DGA,Río o quebrada,-70.80286,-33.49252,370,2018-06-05,2026-12-21
+Rio Mapocho Desp de Junta con Estero Hualtatas,DGA,Río o quebrada,-70.52081,-33.371,359,2018-06-11,2026-12-19
+Rio Mapocho Despues de Junta E.colina,DGA,Río o quebrada,-70.82371,-33.44723,308,2018-06-13,2026-12-21
+Rio Mapocho en Pte Pudahuel,DGA,Río o quebrada,-70.81879,-33.43718,2503,1972-11-22,2018-01-10
+Rio Mapocho en el Monte,DGA,Río o quebrada,-70.97464,-33.68163,5073,1972-11-21,2026-12-21
+Rio Olivares antes Junta Rio Colorado,DGA,Río o quebrada,-70.13746,-33.4932,2407,1995-03-08,2025-06-23
+Rio Plomo Salida Laguna de Captacion (CA,DGA,Río o quebrada,-70.3521,-33.15387,84,1974-09-10,1978-01-18
+Rio Plomo antes Laguna Se Captacion (CA),DGA,Río o quebrada,-70.3521,-33.15387,45,1975-10-21,1977-06-10
+Rio San Francisco Despues Estero Yerba Loca,DGA,Río o quebrada,-70.36379,-33.34573,83,1976-12-14,1980-06-02
+Rio San Francisco Despues Tranque de Relaves,DGA,Río o quebrada,-70.3521,-33.18719,152,1974-09-10,1978-09-28
+Rio San Francisco antes Rio Molina,DGA,Río o quebrada,-70.39816,-33.37233,245,1974-09-10,1980-03-04
+Rio San Francisco antes Rio Plomo,DGA,Río o quebrada,-70.3521,-33.17053,93,1974-09-10,1978-09-28
+Rio San Francisco antes Tranque de Relaves,DGA,Río o quebrada,-70.3521,-33.17053,86,1974-09-10,1978-06-14
+Rio Volcan antes Rio Maipo (CA),DGA,Río o quebrada,-70.21397,-33.80844,2320,1995-03-08,2025-06-18
+Rio Volcan en Puente Bagnos Morales (CA),DGA,Río o quebrada,-70.06876,-33.82054,40,1972-10-28,1975-10-22
+Rio Yeso antes Junta Rio Maipo,DGA,Río o quebrada,-70.20274,-33.79089,2965,1986-01-09,2025-11-10
+Rio Yeso en Embalse el Yeso,DGA,Río o quebrada,-70.08432,-33.67037,84,1968-10-04,1977-03-16
+Rm-la,AngloAmerican,Río o quebrada,-70.39812,-33.37389,350,2026-11-03,2026-12-16
+Rtio Maipo en Desembocadura (CA),DGA,Sin clasificar,,,337,1972-11-10,1979-12-28
+Río Mapocho (Piscina Municipal),Lo Barnechea,Río o quebrada,-70.46186,-33.36242,36,2026-11-26,2026-11-26
+Río Mapocho en Hidroeléctrica,Aguas Andinas,Río o quebrada,,,55,2026-11-27,2026-11-30
+Río Mapocho en Hidroeléctrica,SISS,Sin clasificar,,,21,2026-11-30,2026-12-17
+Río Mapocho en Los Almendros,DGA,Río o quebrada,-70.45097,-33.37068,5207,1980-06-02,2026-12-19
+Río Mapocho en San Enrique,Aguas Andinas,Río o quebrada,,,32,2026-11-19,2026-11-26
+Río Molina,Aguas Andinas,Río o quebrada,,,75,2026-11-23,2026-11-30
+Río Molina,SISS,Sin clasificar,,,21,2026-11-30,2026-12-17
+Río Molina antes Río San Francisco,DGA,Río o quebrada,-70.38644,-33.37778,3504,1974-09-10,2026-12-04
+Río Molina antes Río San Francisco (Aguas Andinas),Aguas Andinas,Río o quebrada,,,25,2026-11-19,2026-11-19
+Río San Francisco antes Estero Yerba Loca,DGA,Río o quebrada,-70.36379,-33.34086,3778,1974-09-10,2026-12-19
+Río San Francisco antes Estero Yerba Loca (Aguas Andinas),Aguas Andinas,Río o quebrada,,,100,2026-11-19,2026-11-30
+Río San Francisco antes Estero Yerba Loca (Aguas Andinas),SISS,Sin clasificar,,,21,2026-11-30,2026-12-17
+Río San Francisco antes Estero Yerba Loca (Lo Barnechea),Lo Barnechea,Río o quebrada,-70.36127,-33.32464,42,2026-11-26,2026-11-26
+Río San Francisco antes Río Molina,Aguas Andinas,Río o quebrada,,,100,2026-11-19,2026-11-30
+Río San Francisco antes Río Molina,SISS,Sin clasificar,,,21,2026-11-30,2026-12-17
+Río San Francisco después Estero Yerba Loca (Lo Barnechea),Lo Barnechea,Río o quebrada,-70.36461,-33.34759,42,2026-11-26,2026-11-26
+Río San Francisco en Entrada Minera,Aguas Andinas,Río o quebrada,,,5,2026-11-25,2026-11-25
+Sf-ayl,AngloAmerican,Río o quebrada,-70.36411,-33.3409,350,2026-11-03,2026-12-16
+Sf-pms,AngloAmerican,Río o quebrada,-70.34492,-33.2492,350,2026-11-03,2026-12-16
+Sf-vto,AngloAmerican,Río o quebrada,-70.33665,-33.18258,350,2026-11-03,2026-12-16
+Yl-asf,AngloAmerican,Río o quebrada,-70.36407,-33.34459,350,2026-11-03,2026-12-16
+Zanjon de la Aguada en Pajaritos,DGA,Río o quebrada,-70.72823,-33.48301,2734,1969-08-28,2018-02-22

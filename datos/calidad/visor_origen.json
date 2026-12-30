@@ -1,0 +1,18 @@
+{
+ "planillas": [
+  "Consolidado_Reportes_LosBronces_V8-bafdad.xlsx",
+  "Consolidado_Incidencia_Los Bronces_29_12.xlsx"
+ ],
+ "mediciones": 151222,
+ "parametros": 97,
+ "estaciones": 227,
+ "desde": "1966-05-28",
+ "hasta": "2026-12-22",
+ "organismos": {
+  "Dirección General de Aguas (DGA)": 201,
+  "Aguas Andinas": 10,
+  "Anglo American": 7,
+  "Superintendencia de Servicios Sanitarios (SISS)": 6,
+  "Lo Barnechea": 3
+ }
+}
