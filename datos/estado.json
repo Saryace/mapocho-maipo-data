@@ -1,20 +1,21 @@
 {
  "datos_gob_cl": {
   "ok": true,
-  "intento": "2027-01-01T15:25-03:00",
-  "ultima_ok": "2027-01-01T15:25-03:00",
+  "intento": "2027-01-02T14:07-03:00",
+  "ultima_ok": "2027-01-02T14:07-03:00",
   "resumen": "SISS: 0; DGA/MOP: 7; MINSAL: 0; MINAGRI: 3; MMA: 4 (conjuntos)"
  },
  "dga_en_linea": {
-  "ok": true,
-  "intento": "2027-01-02T08:35-03:00",
+  "ok": false,
+  "intento": "2027-01-02T13:59-03:00",
   "ultima_ok": "2027-01-02T08:35-03:00",
-  "resumen": "4 estaciones, 1976 registros consultados"
+  "resumen": "4 estaciones, 1976 registros consultados",
+  "error": "ErrorFuente: 2 de 4 estaciones; 05710001-K: The read operation timed out; 05748001-7: The read operation timed out"
  },
  "dga_laboratorio": {
   "ok": true,
-  "intento": "2027-01-01T15:18-03:00",
-  "ultima_ok": "2027-01-01T15:18-03:00",
+  "intento": "2027-01-02T13:57-03:00",
+  "ultima_ok": "2027-01-02T13:57-03:00",
   "resumen": "43 informes, 4185 resultados, última muestra 2026-12-24"
  },
  "cuencas": {
@@ -31,8 +32,8 @@
  },
  "estaciones_dga": {
   "ok": true,
-  "intento": "2027-01-01T15:18-03:00",
-  "ultima_ok": "2027-01-01T15:18-03:00",
+  "intento": "2027-01-02T13:57-03:00",
+  "ultima_ok": "2027-01-02T13:57-03:00",
   "resumen": "519 estaciones (385 vigentes)"
  },
  "canales_riego": {
@@ -43,8 +44,8 @@
  },
  "agua_potable_rural": {
   "ok": true,
-  "intento": "2027-01-01T15:18-03:00",
-  "ultima_ok": "2027-01-01T15:18-03:00",
+  "intento": "2027-01-02T13:57-03:00",
+  "ultima_ok": "2027-01-02T13:57-03:00",
   "resumen": "123 sistemas"
  },
  "indice_calidad": {
@@ -61,8 +62,8 @@
  },
  "dga_visor": {
   "ok": true,
-  "intento": "2027-01-01T15:19-03:00",
-  "ultima_ok": "2027-01-01T15:19-03:00",
+  "intento": "2027-01-02T13:57-03:00",
+  "ultima_ok": "2027-01-02T13:57-03:00",
   "resumen": "227 estaciones, 151222 mediciones, última muestra 2026-12-22"
  },
  "bocatomas": {
